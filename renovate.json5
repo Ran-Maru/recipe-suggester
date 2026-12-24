@@ -95,5 +95,10 @@
       matchPackageNames: ["stylelint", "stylelint-config-standard"],
       groupName: "stylelint",
     },
+    {
+      description: "CSS Modules Kit のパッケージは同時に上げる",
+      matchPackageNames: ["@css-modules-kit/**"],
+      groupName: "css-modules-kit",
+    },
   ],
 }
