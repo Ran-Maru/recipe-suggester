@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@css-modules-kit/codegen": "^2.0.0",
-    "@css-modules-kit/stylelint-plugin": "^1.4.2",
+    "@css-modules-kit/stylelint-plugin": "^2.0.0",
     "@css-modules-kit/ts-plugin": "^2.0.0",
     "@playwright/test": "1.66.1",
     "@tanstack/react-router-devtools": "^1.167.5",
