@@ -224,8 +224,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0(@typescript/typescript6@6.0.2)
       '@css-modules-kit/stylelint-plugin':
-        specifier: ^1.4.2
-        version: 1.4.2(stylelint@18.2.0)
+        specifier: ^2.0.0
+        version: 2.0.0(stylelint@18.2.0)
       '@css-modules-kit/ts-plugin':
         specifier: ^2.0.0
         version: 2.0.0(@typescript/typescript6@6.0.2)
@@ -382,31 +382,21 @@ packages:
     peerDependencies:
       typescript: ^5.7.3 || ^6.0.0
 
-  '@css-modules-kit/core-strada@1.4.2':
-    resolution: {integrity: sha512-IS4HsgxQ1h1qA6XfqJUfzRViq+iDx6K7wH71FxuvDmGNZZJfKXWJdRthIwx/xh7rPs3I2DfffZ2REH1EyXxgjQ==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      typescript: ^5.7.3 || ^6.0.0
-
   '@css-modules-kit/core-strada@2.0.0':
     resolution: {integrity: sha512-lWP4N3OZNfDHBWLGJr1JsFxHSt0BlBxU3IXP0/1ijRmEJs3rW8jDYImU+yCWWD5uBK/QQHN1VTZZMbikhg5fUw==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       typescript: ^5.7.3 || ^6.0.0
 
-  '@css-modules-kit/core@1.4.2':
-    resolution: {integrity: sha512-S+PUmpByTIR2QQrGa9SEBMd1d4rFLux9vkbWZdO/d46zFsWdM41Idut1nexxWpG43YC/7Z6P8h6lF+TL2Ezm9w==}
-    engines: {node: '>=22.12.0'}
-
   '@css-modules-kit/core@2.0.0':
     resolution: {integrity: sha512-AH+vq8hmJv+qbzwq6ZNZ7SKDCWtm/7s4mj16X4szZo3OwpjFffhjAHX3tqM5zIRSY/a+ioUdgPpfq4IGqlwK3A==}
     engines: {node: '>=22.22.0'}
 
-  '@css-modules-kit/stylelint-plugin@1.4.2':
-    resolution: {integrity: sha512-2Xp9UTbgcjMCnZS7TzPJbBv/WNre2KBthRvRzQbdm9T0jjktpc3c2tcYLImvOY2L/EtxUxRD/ohZM6XU4VyUoQ==}
-    engines: {node: '>=22.12.0'}
+  '@css-modules-kit/stylelint-plugin@2.0.0':
+    resolution: {integrity: sha512-TC+MXYve0zMf2MYJB/EAb/8Zc6qyncA7zHedExhf3cBNiY0gVgzj//oaroOGsWvWH2t/XhFTIEwIx6Yvc5uCbg==}
+    engines: {node: '>=22.22.0'}
     peerDependencies:
-      stylelint: ^16.0.0 || ^17.0.0
+      stylelint: '>=16.0.0'
 
   '@css-modules-kit/ts-plugin@2.0.0':
     resolution: {integrity: sha512-66HVfxyhMwsa0PeQpnXjbb8S1BpCI/f3oZxq/rhKlwriTAJZC4Zmu2dxvgMc2fQbzlr6wndP2YvDIquV1jyoVQ==}
@@ -2129,10 +2119,6 @@ packages:
     resolution: {integrity: sha512-7qASPzhKF2l2KLboRZux8CCTRMdGiV08vWmyKzPz22qZ7ZjQBOeY7rNzNoCLSUiftJ7HUq0GERHmxw/t0dCdMw==}
     engines: {node: '>=4'}
 
-  postcss-selector-parser@7.1.7:
-    resolution: {integrity: sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==}
-    engines: {node: '>=4'}
-
   postcss-selector-parser@7.2.1:
     resolution: {integrity: sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==}
     engines: {node: '>=4'}
@@ -2670,22 +2656,10 @@ snapshots:
       chokidar: 6.0.1
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@css-modules-kit/core-strada@1.4.2(@typescript/typescript6@6.0.2)':
-    dependencies:
-      '@css-modules-kit/core': 1.4.2
-      typescript: '@typescript/typescript6@6.0.2'
-
   '@css-modules-kit/core-strada@2.0.0(@typescript/typescript6@6.0.2)':
     dependencies:
       '@css-modules-kit/core': 2.0.0
       typescript: '@typescript/typescript6@6.0.2'
-
-  '@css-modules-kit/core@1.4.2':
-    dependencies:
-      postcss: 8.5.35
-      postcss-safe-parser: 7.1.0(postcss@8.5.35)
-      postcss-selector-parser: 7.1.7
-      postcss-value-parser: 4.2.0
 
   '@css-modules-kit/core@2.0.0':
     dependencies:
@@ -2694,9 +2668,9 @@ snapshots:
       postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
 
-  '@css-modules-kit/stylelint-plugin@1.4.2(stylelint@18.2.0)':
+  '@css-modules-kit/stylelint-plugin@2.0.0(stylelint@18.2.0)':
     dependencies:
-      '@css-modules-kit/core': 1.4.2
+      '@css-modules-kit/core': 2.0.0
       stylelint: 18.2.0
 
   '@css-modules-kit/ts-plugin@2.0.0(@typescript/typescript6@6.0.2)':
@@ -3968,11 +3942,6 @@ snapshots:
       postcss: 8.5.35
 
   postcss-selector-parser@7.1.6:
-    dependencies:
-      cssesc: 3.0.0
-      util-deprecate: 1.0.2
-
-  postcss-selector-parser@7.1.7:
     dependencies:
       cssesc: 3.0.0
       util-deprecate: 1.0.2
