@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-export function appOrigin(): string {
+function appOrigin(): string {
   const baseURL = test.info().project.use.baseURL;
   if (!baseURL) {
     throw new Error("Playwright baseURL is not configured");

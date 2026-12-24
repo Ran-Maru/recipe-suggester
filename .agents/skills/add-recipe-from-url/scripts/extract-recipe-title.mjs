@@ -261,7 +261,7 @@ function documentTitle(html) {
   return text === "" ? null : text;
 }
 
-export function candidatesFromHtml(html) {
+function candidatesFromHtml(html) {
   return {
     jsonLd: jsonLdNames(html),
     h1: h1Texts(html),
@@ -284,7 +284,7 @@ function distinctTitles(values) {
   return titles;
 }
 
-export function pickTitle(candidates) {
+function pickTitle(candidates) {
   const sources = [
     ["json-ld", candidates.jsonLd[0]],
     ["h1", candidates.h1[0]],
@@ -399,7 +399,7 @@ export function describeHtml(html, requestedUrl, finalUrl, recipes) {
   };
 }
 
-export async function fetchRecipe(url, recipes) {
+async function fetchRecipe(url, recipes) {
   let requested;
   try {
     requested = new URL(url.trim());
