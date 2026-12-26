@@ -221,14 +221,14 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@css-modules-kit/codegen':
-        specifier: ^2.0.0
-        version: 2.0.0(@typescript/typescript6@6.0.2)
+        specifier: ^2.0.1
+        version: 2.0.1(@typescript/typescript6@6.0.2)
       '@css-modules-kit/stylelint-plugin':
-        specifier: ^2.0.0
-        version: 2.0.0(stylelint@18.3.0)
+        specifier: ^2.0.1
+        version: 2.0.1(stylelint@18.3.0)
       '@css-modules-kit/ts-plugin':
-        specifier: ^2.0.0
-        version: 2.0.0(@typescript/typescript6@6.0.2)
+        specifier: ^2.0.1
+        version: 2.0.1(@typescript/typescript6@6.0.2)
       '@playwright/test':
         specifier: 1.66.1
         version: 1.66.1
@@ -375,31 +375,31 @@ packages:
   '@blazediff/core@1.10.0':
     resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
 
-  '@css-modules-kit/codegen@2.0.0':
-    resolution: {integrity: sha512-qriLiEBFY00vUeJhl+cu/pcPGbFr2IgIlf2CnLcgWollXR1LDJdpto043s1NqO8TvZRudut9JDUlKw2JxZLScA==}
+  '@css-modules-kit/codegen@2.0.1':
+    resolution: {integrity: sha512-A+p98ffTlKdDeP8wb/U0b45AWd8BG2HFm8733cZrENOhVBKNsPY5thBT4LP6rphEbefpYSnfdEoDWyBDGaQmSA==}
     engines: {node: '>=22.22.0'}
     hasBin: true
     peerDependencies:
       typescript: ^5.7.3 || ^6.0.0
 
-  '@css-modules-kit/core-strada@2.0.0':
-    resolution: {integrity: sha512-lWP4N3OZNfDHBWLGJr1JsFxHSt0BlBxU3IXP0/1ijRmEJs3rW8jDYImU+yCWWD5uBK/QQHN1VTZZMbikhg5fUw==}
+  '@css-modules-kit/core-strada@2.0.1':
+    resolution: {integrity: sha512-/ImrUCEIBS6HFufRxoFE0J+utybKfCgYtF3dhCI/gW0EzbnS0bpN5zts9vSFW2xM7kmyA5H8zVNwJvyokQHlkA==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       typescript: ^5.7.3 || ^6.0.0
 
-  '@css-modules-kit/core@2.0.0':
-    resolution: {integrity: sha512-AH+vq8hmJv+qbzwq6ZNZ7SKDCWtm/7s4mj16X4szZo3OwpjFffhjAHX3tqM5zIRSY/a+ioUdgPpfq4IGqlwK3A==}
+  '@css-modules-kit/core@2.0.1':
+    resolution: {integrity: sha512-qc6slGAMyqPgGKSyt/pPv7lLzT6WkYFgNW+yxNSdnnC/D229jDphublHki4NM4rYcqgwChdUBdeqWyjfgvGsIw==}
     engines: {node: '>=22.22.0'}
 
-  '@css-modules-kit/stylelint-plugin@2.0.0':
-    resolution: {integrity: sha512-TC+MXYve0zMf2MYJB/EAb/8Zc6qyncA7zHedExhf3cBNiY0gVgzj//oaroOGsWvWH2t/XhFTIEwIx6Yvc5uCbg==}
+  '@css-modules-kit/stylelint-plugin@2.0.1':
+    resolution: {integrity: sha512-podG1jjIbqolGE75K75HnOffc6NS64pzj+Yb6FIqD6sToHjx3E/6DcwUbkIOBfCeiOqDuyPHPOMg1F0yWEPHpA==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       stylelint: '>=16.0.0'
 
-  '@css-modules-kit/ts-plugin@2.0.0':
-    resolution: {integrity: sha512-66HVfxyhMwsa0PeQpnXjbb8S1BpCI/f3oZxq/rhKlwriTAJZC4Zmu2dxvgMc2fQbzlr6wndP2YvDIquV1jyoVQ==}
+  '@css-modules-kit/ts-plugin@2.0.1':
+    resolution: {integrity: sha512-MX4bbeCEnpqHuIDyu6GDYcMH3gRq0RJGJmJtylVUzNCon/BQEVp4kokP/huqx134+hpcoznowzzbpBrHbRya8A==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       typescript: ^5.6.3 || ^6.0.0
@@ -2648,34 +2648,34 @@ snapshots:
 
   '@blazediff/core@1.10.0': {}
 
-  '@css-modules-kit/codegen@2.0.0(@typescript/typescript6@6.0.2)':
+  '@css-modules-kit/codegen@2.0.1(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@css-modules-kit/core': 2.0.0
-      '@css-modules-kit/core-strada': 2.0.0(@typescript/typescript6@6.0.2)
+      '@css-modules-kit/core': 2.0.1
+      '@css-modules-kit/core-strada': 2.0.1(@typescript/typescript6@6.0.2)
       chokidar: 6.0.1
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@css-modules-kit/core-strada@2.0.0(@typescript/typescript6@6.0.2)':
+  '@css-modules-kit/core-strada@2.0.1(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@css-modules-kit/core': 2.0.0
+      '@css-modules-kit/core': 2.0.1
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@css-modules-kit/core@2.0.0':
+  '@css-modules-kit/core@2.0.1':
     dependencies:
       postcss: 8.5.35
       postcss-safe-parser: 7.1.0(postcss@8.5.35)
       postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
 
-  '@css-modules-kit/stylelint-plugin@2.0.0(stylelint@18.3.0)':
+  '@css-modules-kit/stylelint-plugin@2.0.1(stylelint@18.3.0)':
     dependencies:
-      '@css-modules-kit/core': 2.0.0
+      '@css-modules-kit/core': 2.0.1
       stylelint: 18.3.0
 
-  '@css-modules-kit/ts-plugin@2.0.0(@typescript/typescript6@6.0.2)':
+  '@css-modules-kit/ts-plugin@2.0.1(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@css-modules-kit/core': 2.0.0
-      '@css-modules-kit/core-strada': 2.0.0(@typescript/typescript6@6.0.2)
+      '@css-modules-kit/core': 2.0.1
+      '@css-modules-kit/core-strada': 2.0.1(@typescript/typescript6@6.0.2)
       '@volar/language-core': 2.4.36
       '@volar/typescript': 2.4.36(@typescript/typescript6@6.0.2)
       typescript: '@typescript/typescript6@6.0.2'
