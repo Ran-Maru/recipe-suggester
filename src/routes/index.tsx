@@ -47,7 +47,7 @@ function Home() {
           レシピGETボタン
         </Button>
         <Text data-testid="recipe-name">
-          {recipe != undefined && recipe.title}
+          {recipe !== undefined && recipe.title}
         </Text>
         <Button
           size={TOUCH_BUTTON_SIZE}

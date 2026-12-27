@@ -1,10 +1,10 @@
 // Renovate の renovate/vite-plus 上で、対象版のグローバル vp から公式の migrate を実行する。
 // 実行前に PATH の vp をその版にしておく。コミットと push は commit が行う。
 import { spawnSync } from "node:child_process";
-import { constants } from "node:fs";
 import {
   accessSync,
   appendFileSync,
+  constants,
   copyFileSync,
   mkdtempSync,
   readFileSync,

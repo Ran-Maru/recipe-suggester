@@ -1,5 +1,5 @@
-import * as fs from "fs";
-import * as path from "path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 
 // 対象のJSONファイル名をここで固定
 const TARGET_FILE = "src/mapping.json";

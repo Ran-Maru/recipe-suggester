@@ -27,6 +27,7 @@ export default defineConfig({
     categories: {
       correctness: "error",
       suspicious: "error",
+      perf: "warn",
     },
     env: {
       builtin: true,
@@ -105,6 +106,8 @@ export default defineConfig({
           "react/only-export-components": "off",
           // Vitest の expect は第2引数に失敗時のメッセージを取れる
           "vitest/valid-expect": ["warn", { maxArgs: 2 }],
+          // 画面操作は前の結果を待ってから次へ進む
+          "no-await-in-loop": "off",
         },
       },
     ],
@@ -123,6 +126,22 @@ export default defineConfig({
       complexity: ["warn", { max: 20 }],
       // TanStack Router の Link は遷移先を to で渡す
       "jsx-a11y/anchor-is-valid": ["warn", { specialLink: ["to"] }],
+      eqeqeq: "error",
+      "prefer-const": "error",
+      "no-var": "error",
+      "no-duplicate-imports": "error",
+      "default-case": "error",
+      "require-unicode-regexp": "warn",
+      "typescript/consistent-type-imports": "error",
+      "typescript/prefer-optional-chain": "error",
+      "typescript/prefer-nullish-coalescing": "warn",
+      "typescript/no-unnecessary-condition": "warn",
+      "typescript/no-deprecated": "warn",
+      "typescript/strict-boolean-expressions": "warn",
+      "typescript/no-non-null-assertion": "warn",
+      "unicorn/prefer-node-protocol": "error",
+      "react/jsx-no-useless-fragment": "error",
+      "react/button-has-type": "error",
     },
     settings: {
       "jsx-a11y": {
