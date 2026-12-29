@@ -1,5 +1,4 @@
-import { createTheme } from "@mantine/core";
-import type { MantineColorsTuple } from "@mantine/core";
+import { createTheme, type MantineColorsTuple } from "@mantine/core";
 
 // 元のサイトのブランドカラー #646cff を @mantine/colors-generator で 10 段階に展開したもの。
 // #646cff は 3 番目に位置するため primaryShade も 3 に合わせている。
