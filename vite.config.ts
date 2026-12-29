@@ -57,6 +57,7 @@ export default defineConfig({
           "typescript/no-unsafe-function-type": "error",
           "typescript/no-misused-promises": "warn",
           "typescript/switch-exhaustiveness-check": "warn",
+          "react/rules-of-hooks": "error",
           "react/exhaustive-deps": "warn",
           // tsconfig の jsx は react-jsx。JSX に React の import は不要
           "react/react-in-jsx-scope": "off",
@@ -105,6 +106,8 @@ export default defineConfig({
           "react/only-export-components": "off",
           // Vitest の expect は第2引数に失敗時のメッセージを取れる
           "vitest/valid-expect": ["warn", { maxArgs: 2 }],
+          // 画面操作は前の結果を待ってから次へ進む
+          "no-await-in-loop": "off",
         },
       },
     ],

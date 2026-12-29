@@ -19,14 +19,11 @@ describe("レシピGETページ", () => {
   it("主要ボタンがスマホのタップ領域を満たす", async () => {
     await renderApp("/");
 
-    const names = ["レシピGETボタン", "開く", "コピーする", "クリア"] as const;
-    await Promise.all(
-      names.map(async (name) => {
-        const button = page.getByRole("button", { name });
-        await expect.element(button).toBeVisible();
-        const rect = button.element().getBoundingClientRect();
-        expect(rect.height, name).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET_PX);
-      }),
-    );
+    for (const name of ["レシピGETボタン", "開く", "コピーする", "クリア"]) {
+      const button = page.getByRole("button", { name });
+      await expect.element(button).toBeVisible();
+      const rect = button.element().getBoundingClientRect();
+      expect(rect.height, name).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET_PX);
+    }
   });
 });
