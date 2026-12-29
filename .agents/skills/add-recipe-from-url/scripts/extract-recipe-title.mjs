@@ -454,11 +454,12 @@ async function main() {
     return;
   }
   const { mappingRead, recipes } = readMapping(process.cwd());
-  const results = [];
-  for (const url of urls) {
-    const result = await fetchRecipe(url, recipes);
-    results.push({ ...result, mappingRead });
-  }
+  const fetched = await Promise.all(
+    urls.map((url) => fetchRecipe(url, recipes)),
+  );
+  const results = fetched.map((result) =>
+    Object.assign(result, { mappingRead }),
+  );
   process.stdout.write(`${JSON.stringify(results, null, 2)}\n`);
   if (results.some((result) => !result.ok)) {
     process.exitCode = 1;

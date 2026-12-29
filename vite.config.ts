@@ -27,7 +27,7 @@ export default defineConfig({
     categories: {
       correctness: "error",
       suspicious: "error",
-      perf: "warn",
+      perf: "error",
     },
     env: {
       builtin: true,
@@ -39,7 +39,7 @@ export default defineConfig({
       {
         files: ["**/*.{ts,tsx}"],
         rules: {
-          // correctness / suspicious は categories で error。ここにはカテゴリ外と、severity やオプションを変える指定だけ残す
+          // correctness / suspicious / perf は categories で error。ここにはカテゴリ外と、severity やオプションを変える指定だけ残す
           "no-case-declarations": "error",
           "no-empty": "error",
           "no-fallthrough": "error",
@@ -57,7 +57,6 @@ export default defineConfig({
           "typescript/no-unsafe-function-type": "error",
           "typescript/no-misused-promises": "warn",
           "typescript/switch-exhaustiveness-check": "warn",
-          "react/rules-of-hooks": "error",
           "react/exhaustive-deps": "warn",
           // tsconfig の jsx は react-jsx。JSX に React の import は不要
           "react/react-in-jsx-scope": "off",
@@ -106,8 +105,6 @@ export default defineConfig({
           "react/only-export-components": "off",
           // Vitest の expect は第2引数に失敗時のメッセージを取れる
           "vitest/valid-expect": ["warn", { maxArgs: 2 }],
-          // 画面操作は前の結果を待ってから次へ進む
-          "no-await-in-loop": "off",
         },
       },
     ],
