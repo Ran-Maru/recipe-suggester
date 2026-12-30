@@ -40,7 +40,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "@vitest/browser-playwright": "catalog:",
-    "knip": "^6.58.0",
+    "knip": "^6.59.0",
     "oxc-transform-react": "^0.164.0",
     "playwright": "1.66.1",
     "postcss": "^8.5.35",
