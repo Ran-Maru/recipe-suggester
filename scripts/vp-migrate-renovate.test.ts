@@ -27,13 +27,6 @@ const workspace16 = `catalog:
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: "*"
-    stylelint: "18"
 `;
 
 const originalPackage = `{
@@ -372,10 +365,6 @@ catalog:
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@1.6.0
   vitest: 5.2.0
-peerDependencyRules:
-  allowAny:
-    - vite
-    - migrate-added
 EOF
   cat > package.json << 'EOF'
 {
@@ -423,13 +412,6 @@ exit 1
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: "*"
-    stylelint: "18"
 `);
       const restored: unknown = JSON.parse(
         readFileSync(path.join(root, "package.json"), "utf8"),

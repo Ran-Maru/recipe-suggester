@@ -164,8 +164,8 @@ export function readBundledVitePlusCoreVersion(
   );
 }
 
+// peerDependencyRules など、ほかの節は vp migrate が書いたまま残す。
 export function restoreWorkspaceText(
-  original: string,
   migrated: string,
   vitePlus: string,
   viteCore: string,
@@ -180,16 +180,7 @@ export function restoreWorkspaceText(
   if (!isSemver(vitest)) {
     throw new Error(`Vitest の版が不正です: ${vitest}`);
   }
-  const originalDoc = parseSections(original);
   const migratedDoc = parseSections(migrated);
-  const peer = originalDoc.sections.find(
-    (section) => section.name === "peerDependencyRules",
-  );
-  if (!peer) {
-    throw new Error(
-      "元の pnpm-workspace.yaml に peerDependencyRules がありません。",
-    );
-  }
   const catalog = migratedDoc.sections.find(
     (section) => section.name === "catalog",
   );
@@ -204,15 +195,6 @@ export function restoreWorkspaceText(
     throw new Error("pnpm-workspace.yaml に overrides がありません。");
   }
   overrides.lines = replaceOverrides(overrides.lines);
-  const peerIndex = migratedDoc.sections.findIndex(
-    (section) => section.name === "peerDependencyRules",
-  );
-  const restoredPeer = { name: peer.name, lines: [...peer.lines] };
-  if (peerIndex === -1) {
-    migratedDoc.sections.push(restoredPeer);
-  } else {
-    migratedDoc.sections[peerIndex] = restoredPeer;
-  }
   return renderSections(migratedDoc);
 }
 

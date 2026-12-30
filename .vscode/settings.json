@@ -26,5 +26,7 @@
   "cssVariables.lookupFiles": [
     "**/*.css",
     "node_modules/@mantine/core/styles.css"
-  ]
+  ],
+  "oxc.disableNestedConfig": true,
+  "oxc.fmt.disableNestedConfig": true
 }
