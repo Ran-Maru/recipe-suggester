@@ -231,7 +231,6 @@ function apply(): number {
     writeFileSync(
       WORKSPACE_FILE,
       restoreWorkspaceText(
-        originalWorkspace,
         readFileSync(WORKSPACE_FILE, "utf8"),
         version,
         viteCore,

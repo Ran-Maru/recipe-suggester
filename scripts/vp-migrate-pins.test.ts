@@ -13,24 +13,6 @@ import {
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 
-const originalWorkspace = `catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@1.5.0
-  vite-plus: 1.5.0
-  vitest: 5.1.0
-  "@vitest/browser-playwright": 5.1.0
-overrides:
-  vite@*: "catalog:"
-  vitest@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: "*"
-    # stylelint 18 に、peer が 17 までの CSS Modules 関連を載せる。
-    stylelint: "18"
-`;
-
 const migratedWorkspace = `catalog:
   vite: npm:@voidzero-dev/vite-plus-core@1.6.0
   vite-plus: 1.6.0
@@ -40,10 +22,6 @@ const migratedWorkspace = `catalog:
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@1.6.0
   vitest: 5.2.0
-peerDependencyRules:
-  allowAny:
-    - vite
-    - migrate-added
 `;
 
 describe("restoreWorkspaceText", () => {
@@ -56,14 +34,11 @@ describe("restoreWorkspaceText", () => {
     const viteCore =
       /npm:@voidzero-dev\/vite-plus-core@(\S+)/.exec(text)?.[1] ?? "";
     const vitest = readCatalogVersion(text, "vitest");
-    expect(restoreWorkspaceText(text, text, vitePlus, viteCore, vitest)).toBe(
-      text,
-    );
+    expect(restoreWorkspaceText(text, vitePlus, viteCore, vitest)).toBe(text);
   });
 
-  it("catalog と override を戻し、peerDependencyRules は元のまま残す", () => {
+  it("peerDependencyRules が無くても catalog と override を戻す", () => {
     const restored = restoreWorkspaceText(
-      originalWorkspace,
       migratedWorkspace,
       "1.6.0",
       "1.6.0",
@@ -78,15 +53,22 @@ describe("restoreWorkspaceText", () => {
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
+`);
+  });
+
+  it("peerDependencyRules は migrate 後のまま残す", () => {
+    const peer = `peerDependencyRules:
   allowedVersions:
-    vite: "*"
     # stylelint 18 に、peer が 17 までの CSS Modules 関連を載せる。
     stylelint: "18"
-`);
+`;
+    const restored = restoreWorkspaceText(
+      `${migratedWorkspace}${peer}`,
+      "1.6.0",
+      "1.6.0",
+      "5.2.0",
+    );
+    expect(restored.endsWith(`  vitest@*: "catalog:"\n${peer}`)).toBe(true);
   });
 
   it("vite-plus と core の版が違っても core の版を使う", () => {
@@ -98,12 +80,8 @@ peerDependencyRules:
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
   vitest: 5.1.0
-peerDependencyRules:
-  allowAny:
-    - vitest
 `;
     const restored = restoreWorkspaceText(
-      originalWorkspace,
       migrated,
       "1.7.0",
       "8.3.8000",
