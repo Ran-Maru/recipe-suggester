@@ -14,7 +14,8 @@
       "initialization_options": {
         "settings": {
           "fmt.configPath": "./vite.config.ts",
-          "run": "onSave"
+          "run": "onSave",
+          "fmt.disableNestedConfig": true
         }
       }
     }
@@ -84,7 +85,10 @@
           }
         }
       ],
-      "code_action": "source.fixAll.oxc"
+      "code_action": "source.fixAll.oxc",
+      "code_actions_on_format": {
+        "source.fixAll.oxc": true
+      }
     },
     "JSX": {
       "format_on_save": "on",
@@ -97,7 +101,10 @@
             "name": "oxfmt"
           }
         }
-      ]
+      ],
+      "code_actions_on_format": {
+        "source.fixAll.oxc": true
+      }
     },
     "JSON": {
       "format_on_save": "on",
@@ -201,7 +208,10 @@
             "name": "oxfmt"
           }
         }
-      ]
+      ],
+      "code_actions_on_format": {
+        "source.fixAll.oxc": true
+      }
     },
     "TSX": {
       "format_on_save": "on",
@@ -214,7 +224,10 @@
             "name": "oxfmt"
           }
         }
-      ]
+      ],
+      "code_actions_on_format": {
+        "source.fixAll.oxc": true
+      }
     },
     "Vue.js": {
       "format_on_save": "on",
@@ -227,7 +240,10 @@
             "name": "oxfmt"
           }
         }
-      ]
+      ],
+      "code_actions_on_format": {
+        "source.fixAll.oxc": true
+      }
     },
     "YAML": {
       "format_on_save": "on",
