@@ -7,7 +7,7 @@ import "./index.css";
 import { theme } from "./theme.ts";
 import { routeTree } from "./routeTree.gen.ts";
 
-const basepath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const basepath = import.meta.env.BASE_URL.replace(/\/$/u, "");
 
 const router = createRouter({
   routeTree,
@@ -20,7 +20,12 @@ declare module "@tanstack/react-router" {
   }
 }
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root");
+if (rootElement === null) {
+  throw new Error("#root がありません");
+}
+
+createRoot(rootElement).render(
   <StrictMode>
     <MantineProvider theme={theme} defaultColorScheme="auto">
       <RouterProvider router={router} />

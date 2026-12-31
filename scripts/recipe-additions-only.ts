@@ -65,7 +65,14 @@ function stableStringify(value: unknown): string {
       .map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`)
       .join(",")}}`;
   }
-  return JSON.stringify(value) ?? '"undefined"';
+  if (
+    value === undefined ||
+    typeof value === "function" ||
+    typeof value === "symbol"
+  ) {
+    return '"undefined"';
+  }
+  return JSON.stringify(value);
 }
 
 function jsonEqual(left: unknown, right: unknown): boolean {
@@ -97,7 +104,7 @@ export function parseNameStatus(output: string): NameStatus[] {
   const parts = output.split("\0").filter((part) => part.length > 0);
   const entries: NameStatus[] = [];
   for (let index = 0; index < parts.length;) {
-    const status = parts[index];
+    const status = parts.at(index);
     if (status === undefined) {
       throw new Error("git diff --name-status の出力を解釈できません");
     }
@@ -106,7 +113,7 @@ export function parseNameStatus(output: string): NameStatus[] {
         "名前変更やコピーを含む差分は解釈しません。--no-renames を付けてください",
       );
     }
-    const filePath = parts[index + 1];
+    const filePath = parts.at(index + 1);
     if (filePath === undefined) {
       throw new Error("git diff --name-status の出力を解釈できません");
     }
@@ -314,7 +321,7 @@ export function selectFromPayload(
     return { skip: true, reason: "このコミットを先頭にする PR が複数あります" };
   }
 
-  const pull = matches[0];
+  const pull = matches.at(0);
   if (pull === undefined) {
     return {
       skip: true,
@@ -338,7 +345,7 @@ export function selectFromPayload(
 }
 
 function assertSha(sha: string, label: string): void {
-  if (!/^[0-9a-fA-F]{40}$/.test(sha)) {
+  if (!/^[0-9a-fA-F]{40}$/u.test(sha)) {
     throw new Error(`${label} がコミット SHA ではありません`);
   }
 }
@@ -385,7 +392,9 @@ function printDecision(decision: PullRequestDecision): void {
 }
 
 function runSelect(args: readonly string[]): void {
-  const [filePath, headSha, repo] = args;
+  const filePath = args.at(0);
+  const headSha = args.at(1);
+  const repo = args.at(2);
   if (filePath === undefined || headSha === undefined || repo === undefined) {
     throw new Error(
       "使い方: recipe-additions-only.ts select-pr <pulls.json> <head-sha> <owner/repo>",
@@ -397,7 +406,8 @@ function runSelect(args: readonly string[]): void {
 }
 
 function runDiff(args: readonly string[]): void {
-  const [baseSha, headSha] = args;
+  const baseSha = args.at(0);
+  const headSha = args.at(1);
   if (baseSha === undefined || headSha === undefined) {
     throw new Error(
       "使い方: recipe-additions-only.ts diff <base-sha> <head-sha>",
@@ -409,7 +419,8 @@ function runDiff(args: readonly string[]): void {
 }
 
 function main(argv: readonly string[]): void {
-  const [command, ...args] = argv;
+  const command = argv.at(0);
+  const args = argv.slice(1);
   if (command === "select-pr") {
     runSelect(args);
     return;
@@ -422,7 +433,7 @@ function main(argv: readonly string[]): void {
 }
 
 function isDirectRun(): boolean {
-  const entry = process.argv[1];
+  const entry = process.argv.at(1);
   if (entry === undefined) {
     return false;
   }

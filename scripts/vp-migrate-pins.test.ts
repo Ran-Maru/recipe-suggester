@@ -32,7 +32,7 @@ describe("restoreWorkspaceText", () => {
     );
     const vitePlus = readCatalogVersion(text, "vite-plus");
     const viteCore =
-      /npm:@voidzero-dev\/vite-plus-core@(\S+)/.exec(text)?.[1] ?? "";
+      /npm:@voidzero-dev\/vite-plus-core@(\S+)/u.exec(text)?.at(1) ?? "";
     const vitest = readCatalogVersion(text, "vitest");
     expect(restoreWorkspaceText(text, vitePlus, viteCore, vitest)).toBe(text);
   });
@@ -170,7 +170,7 @@ describe("readBundledVitestVersion", () => {
       '{"source":{"scope":"local","vitePlusVersion":"1.6.0"},"nodes":[{"name":"vitest","version":"5.2.0"}]}',
     );
     expect(() => readBundledVitestVersion(parsed, "1.6.0")).toThrow(
-      /グローバル/,
+      /グローバル/u,
     );
   });
 });

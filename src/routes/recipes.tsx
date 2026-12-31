@@ -12,7 +12,12 @@ import {
   Tooltip,
 } from "@mantine/core";
 import { useDebouncedValue, useWindowEvent } from "@mantine/hooks";
-import { ArrowSquareOut, Copy, Note, X } from "@phosphor-icons/react";
+import {
+  ArrowSquareOutIcon,
+  CopyIcon,
+  NoteIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 import { copyUrl } from "../copyUrl.ts";
 import { GENRES, isGenre, type GenreFilter } from "../genres.ts";
 import { recipes } from "../loadRecipes.ts";
@@ -43,12 +48,11 @@ function RecipeMemoButton({ title, memo }: { title: string; memo: string }) {
   });
 
   useWindowEvent("pointerdown", (event) => {
-    if (
-      opened &&
-      event.target instanceof Node &&
-      !buttonRef.current?.contains(event.target)
-    ) {
-      setOpened(false);
+    if (opened && event.target instanceof Node) {
+      const button = buttonRef.current;
+      if (button !== null && !button.contains(event.target)) {
+        setOpened(false);
+      }
     }
   });
 
@@ -102,7 +106,7 @@ function RecipeMemoButton({ title, memo }: { title: string; memo: string }) {
           setOpened(false);
         }}
       >
-        <Note size={TOUCH_ICON_PX} aria-hidden="true" />
+        <NoteIcon size={TOUCH_ICON_PX} aria-hidden="true" />
       </ActionIcon>
     </Tooltip>
   );
@@ -151,7 +155,7 @@ function Recipes() {
               title="検索をクリア"
               onClick={clearSearch}
             >
-              <X size={TOUCH_ICON_PX} aria-hidden="true" />
+              <XIcon size={TOUCH_ICON_PX} aria-hidden="true" />
             </ActionIcon>
           ) : undefined
         }
@@ -227,7 +231,10 @@ function Recipes() {
                     aria-label={`${recipe.title}のレシピサイトを開く`}
                     title="レシピサイトを開く"
                   >
-                    <ArrowSquareOut size={TOUCH_ICON_PX} aria-hidden="true" />
+                    <ArrowSquareOutIcon
+                      size={TOUCH_ICON_PX}
+                      aria-hidden="true"
+                    />
                   </ActionIcon>
                 </Table.Td>
                 <Table.Td className={styles.colCopy}>
@@ -240,7 +247,7 @@ function Recipes() {
                       void copyUrl(recipe.url);
                     }}
                   >
-                    <Copy size={TOUCH_ICON_PX} aria-hidden="true" />
+                    <CopyIcon size={TOUCH_ICON_PX} aria-hidden="true" />
                   </ActionIcon>
                 </Table.Td>
                 <Table.Td className={styles.colMemo}>

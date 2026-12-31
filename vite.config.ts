@@ -34,7 +34,7 @@ export default defineConfig({
       // playwright.config.tsでNodeJS.processを使用するため設定
       node: true,
     },
-    ignorePatterns: ["dist", "generated", "src/routeTree.gen.ts"],
+    ignorePatterns: ["dist", "generated", "src/routeTree.gen.ts", ".claude"],
     overrides: [
       {
         files: ["**/*.{ts,tsx}"],

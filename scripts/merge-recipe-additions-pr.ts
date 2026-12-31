@@ -8,9 +8,9 @@ import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { readGitDiff, selectFromPayload } from "./recipe-additions-only.ts";
 
-const COMMIT_SHA = /^[0-9a-fA-F]{40}$/;
-const REPO_SLUG = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-const BRANCH_NAME = /^[A-Za-z0-9._/-]+$/;
+const COMMIT_SHA = /^[0-9a-fA-F]{40}$/u;
+const REPO_SLUG = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u;
+const BRANCH_NAME = /^[A-Za-z0-9._/-]+$/u;
 
 export function isCommitSha(value: string): boolean {
   return COMMIT_SHA.test(value);
@@ -42,13 +42,13 @@ function run(command: string, args: readonly string[]): CommandResult {
   if (result.error) {
     throw result.error;
   }
-  const stderr = result.stderr ?? "";
+  const stderr = result.stderr;
   if (stderr.length > 0) {
     process.stderr.write(stderr);
   }
   return {
     status: result.status ?? 1,
-    stdout: result.stdout ?? "",
+    stdout: result.stdout,
   };
 }
 
@@ -193,7 +193,7 @@ function main(): number {
 }
 
 function isDirectRun(): boolean {
-  const entry = process.argv[1];
+  const entry = process.argv.at(1);
   if (entry === undefined) {
     return false;
   }

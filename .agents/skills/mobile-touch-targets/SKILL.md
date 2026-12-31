@@ -47,11 +47,11 @@ Mantine の `ActionIcon` / `Button` / `Input` の既定サイズはデスクト�
 ## 新しいアイコンボタンを足すとき
 
 ```tsx
-import { Copy } from "@phosphor-icons/react";
+import { CopyIcon } from "@phosphor-icons/react";
 import { ActionIcon } from "@mantine/core";
 import { TOUCH_ACTION_ICON_SIZE, TOUCH_ICON_PX } from "../touchTarget.ts";
 
 <ActionIcon size={TOUCH_ACTION_ICON_SIZE} aria-label="URLをコピー">
-  <Copy size={TOUCH_ICON_PX} aria-hidden="true" />
+  <CopyIcon size={TOUCH_ICON_PX} aria-hidden="true" />
 </ActionIcon>;
 ```
