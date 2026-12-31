@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { GENRES } from "../src/genres.ts";
 
 const ORIGINAL_FILE = "src/original-recipes.json";
 const MAPPING_FILE = "src/mapping.json";
@@ -60,6 +61,12 @@ try {
         );
       }
     });
+
+    if (!GENRES.includes(item.genre)) {
+      errors.push(
+        `[${index}] genre が不正です: ${JSON.stringify(item.genre)}（${GENRES.join(" / ")} のどれか）`,
+      );
+    }
 
     if (typeof item.memo !== "string") {
       errors.push(`[${index}] memo が不正です: ${JSON.stringify(item.memo)}`);

@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { GENRES } from "../src/genres.ts";
 
 // 対象のJSONファイル名をここで固定
 const TARGET_FILE = "src/mapping.json";
@@ -25,6 +26,11 @@ try {
         );
       }
     });
+    if (!GENRES.includes(item.genre)) {
+      errors.push(
+        `[${index}] genre が不正です: ${JSON.stringify(item.genre)}（${GENRES.join(" / ")} のどれか）`,
+      );
+    }
     // memo は空文字を許す。未設定や文字列以外は不正
     if (typeof item.memo !== "string") {
       errors.push(`[${index}] memo が不正です: ${JSON.stringify(item.memo)}`);

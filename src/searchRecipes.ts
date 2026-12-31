@@ -1,8 +1,11 @@
+import type { Genre, GenreFilter } from "./genres.ts";
+
 export type Recipe = {
   title: string;
   kana: string;
   url: string;
   addedDate?: string;
+  genre: Genre;
   /** 一覧のメモ列に出す。空文字のときはアイコンを出さない。 */
   memo: string;
 };
@@ -50,4 +53,14 @@ export function searchRecipes<T extends Pick<Recipe, "title" | "kana">>(
     const kana = normalizeForSearch(recipe.kana);
     return title.includes(normalizedQuery) || kana.includes(normalizedQuery);
   });
+}
+
+export function filterByGenre<T extends Pick<Recipe, "genre">>(
+  recipes: T[],
+  genre: GenreFilter,
+): T[] {
+  if (genre === "all") {
+    return recipes;
+  }
+  return recipes.filter((recipe) => recipe.genre === genre);
 }

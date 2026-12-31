@@ -3,228 +3,266 @@
     "title": "しょうが焼き",
     "kana": "しょうがやき",
     "url": "https://park.ajinomoto.co.jp/recipe/card/706344/",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "えのきの肉巻き",
     "kana": "えのきのにくまき",
     "url": "https://delishkitchen.tv/recipes/132526159626764555",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "ちゃんちゃん焼き",
     "kana": "ちゃんちゃんやき",
     "url": "https://www.kagome.co.jp/vegeday/eat/201912/9965/",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "豚汁",
     "kana": "とんじる",
     "url": "https://delishkitchen.tv/recipes/197484660219969894",
+    "genre": "汁物",
     "memo": ""
   },
   {
     "title": "ロールキャベツ",
     "kana": "ろーるきゃべつ",
     "url": "https://cookpad.com/jp/recipes/17520383",
+    "genre": "主菜",
     "memo": "破れたり余ったキャベツを鍋に入れるとたくさん食べれて嬉しい"
   },
   {
     "title": "肉じゃが",
     "kana": "にくじゃが",
     "url": "https://www.kurashiru.com/recipes/82b3201b-29f4-4db9-9fbb-82a1ce16d247",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "豚たまキャベツの旨だれ炒め",
     "kana": "ぶたたまきゃべつのうまだれいため",
     "url": "https://oceans-nadia.com/user/484627/recipe/437364",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "厚切りフレンチトースト",
     "kana": "あつぎりふれんちとーすと",
     "url": "https://mi-journey.jp/foodie/80139/",
+    "genre": "主食",
     "memo": ""
   },
   {
     "title": "玉ねぎのバター醤油焼き",
     "kana": "たまねぎのばたーしょうゆやき",
     "url": "https://www.topvalu.net/recipe/detail/1124/",
+    "genre": "副菜",
     "memo": ""
   },
   {
     "title": "手羽元となすの梅照り煮",
     "kana": "てばもととなすのうめてりに",
     "url": "https://delishkitchen.tv/recipes/244005865697313892",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "天津飯",
     "kana": "てんしんはん",
     "url": "https://www.asahibeer.co.jp/enjoy/recipe/search/recipe.psp.html?CODE=0000002704",
+    "genre": "主食",
     "memo": ""
   },
   {
     "title": "クレープ",
     "kana": "くれーぷ",
     "url": "https://x.com/nakashimarecipe/status/1199626584241537024",
+    "genre": "デザート",
     "memo": ""
   },
   {
     "title": "ツナのにんにく醤油パスタ",
     "kana": "つなのにんにくしょうゆぱすた",
     "url": "https://delishkitchen.tv/recipes/151217391966093606",
+    "genre": "主食",
     "memo": ""
   },
   {
     "title": "豚こま肉と豆腐のすき煮",
     "kana": "ぶたこまにくととうふのすきに",
     "url": "https://oceans-nadia.com/user/749006/recipe/478128",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "豚バラ肉としめじのうま塩炒め",
     "kana": "ぶたばらにくとしめじのうましおいため",
     "url": "https://delishkitchen.tv/recipes/188898545766498708",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "豚肉ときくらげの卵炒め",
     "kana": "ぶたにくときくらげのたまごいため",
     "url": "https://oyster.youki.co.jp/recipe/674/",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "鶏肉のトマト煮込み",
     "kana": "とりにくのとまとにこみ",
     "url": "https://oceans-nadia.com/user/253470/recipe/481830",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "豚肉とチンゲン菜のザーサイ炒め",
     "kana": "ぶたにくとちんげんさいのざーさいいため",
     "url": "https://www.lettuceclub.net/recipe/dish/21492/",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "豚だんごと白菜のとろとろ煮",
     "kana": "ぶただんごとはくさいのとろとろに",
     "url": "https://www.kyounoryouri.jp/recipe/41008_%E8%B1%9A%E3%81%A0%E3%82%93%E3%81%94%E3%81%A8%E7%99%BD%E8%8F%9C%E3%81%AE%E3%81%A8%E3%82%8D%E3%81%A8%E3%82%8D%E7%85%AE.html",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "玉ねぎと桜えびのさっと煮",
     "kana": "たまねぎとさくらえびのさっとに",
     "url": "https://delishkitchen.tv/recipes/208631509102363868",
+    "genre": "副菜",
     "memo": ""
   },
   {
     "title": "白菜と豚肉のオイスターソース炒め",
     "kana": "はくさいとぶたにくのおいすたーそーすいため",
     "url": "https://www.kyounoryouri.jp/recipe/14205_%E7%99%BD%E8%8F%9C%E3%81%A8%E8%B1%9A%E8%82%89%E3%81%AE%E3%82%AA%E3%82%A4%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BD%E3%83%BC%E3%82%B9%E7%82%92%E3%82%81.html",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "ねぎと玉ねぎの生姜中華スープ",
     "kana": "ねぎとたまねぎのしょうがちゅうかすーぷ",
     "url": "https://delishkitchen.tv/recipes/366913746091639078",
+    "genre": "汁物",
     "memo": ""
   },
   {
     "title": "なすのみぞれ炒め",
     "kana": "なすのみぞれいため",
     "url": "https://cookpad.com/jp/recipes/20243669",
+    "genre": "副菜",
     "memo": ""
   },
   {
     "title": "鶏チリ",
     "kana": "とりちり",
     "url": "https://www.kurashiru.com/recipes/0a9e0f6a-0d1e-46d6-9d19-f43669d38b4e",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "かきたまうどん",
     "kana": "かきたまうどん",
     "url": "https://delishkitchen.tv/recipes/183095988561379732",
+    "genre": "主食",
     "memo": ""
   },
   {
     "title": "ジャガイモとちくわのバター煮",
     "kana": "じゃがいもとちくわのばたーに",
     "url": "https://esse-online.jp/articles/-/27232",
+    "genre": "副菜",
     "memo": ""
   },
   {
     "title": "たっぷりきのこあんかけで白身魚のソテー",
     "kana": "たっぷりきのこあんかけでしろみざかなのそてー",
     "url": "https://www.kurashiru.com/recipes/44f2762f-e212-4ab8-b8f7-85a871a3af01",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "白菜ときくらげの甘酢炒め",
     "kana": "はくさいときくらげのあまずいため",
     "url": "https://park.ajinomoto.co.jp/recipe/card/305035/",
+    "genre": "副菜",
     "memo": ""
   },
   {
     "title": "豚肉とチンゲン菜の卵炒め",
     "kana": "ぶたにくとちんげんさいのたまごいため",
     "url": "https://delishkitchen.tv/recipes/213533510214878317",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "えのキム炒め",
     "kana": "えのきむいため",
     "url": "https://www.kurashiru.com/recipes/866f2dea-1cb0-4ebb-93cd-2675d5767d35",
+    "genre": "副菜",
     "memo": ""
   },
   {
     "title": "酒蒸しハンバーグ",
     "kana": "さかむしはんばーぐ",
     "url": "https://x.com/akari_hasegawa/status/1613892330855223296?ref_src=twsrc%5Etfw%7Ctwcamp%5Etweetembed%7Ctwterm%5E1613892330855223296%7Ctwgr%5E10b7bc41ccc307c100a3a4f37ac1c4283e847655%7Ctwcon%5Es1_&ref_url=https%3A%2F%2Fwww.gmyeti.com%2Fentry%2Fsakamusi-hanba-gu-memo",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "鮭のちゃんちゃん焼き",
     "kana": "さけのちゃんちゃんやき",
     "url": "https://www.kagome.co.jp/vegeday/eat/201912/9965/",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "きんぴらごぼう",
     "kana": "きんぴらごぼう",
     "url": "https://delishkitchen.tv/recipes/143452682072359331",
+    "genre": "副菜",
     "memo": ""
   },
   {
     "title": "豆苗とちくわのオイスターナムル",
     "kana": "とうみょうとちくわのおいすたーなむる",
     "url": "https://park.ajinomoto.co.jp/recipe/card/801926/",
+    "genre": "副菜",
     "memo": ""
   },
   {
     "title": "えのきの肉巻き",
     "kana": "えのきのにくまき",
     "url": "https://delishkitchen.tv/recipes/132526159626764555",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "鮭のホイル焼き",
     "kana": "さけのほいるやき",
     "url": "https://www.sirogohan.com/recipe/hoiruyaki/",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "鶏肉のバターポン酢炒め",
     "kana": "とりにくのばたーぽんずいため",
     "url": "https://www.watami-takushoku.co.jp/contents/tb_251008?srsltid=AfmBOoqxM4hlxnytOI7aNEF1jfh9azywB_xVBhEsUwbMJlTH6GvtQefu",
+    "genre": "主菜",
     "memo": ""
   },
   {
     "title": "豆腐とえびのうま塩あん",
     "kana": "とうふとえびのうましおあん",
     "url": "https://delishkitchen.tv/recipes/171933940393705875",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -232,6 +270,7 @@
     "kana": "しゃけじゃが",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00053105",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -239,6 +278,7 @@
     "kana": "てりやきてばさき",
     "url": "https://delishkitchen.tv/recipes/197174874295239060",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -246,6 +286,7 @@
     "kana": "とうふのとりそぼろあんかけ",
     "url": "https://www.orangepage.net/recipes/302808",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -253,6 +294,7 @@
     "kana": "だいこんととりにくのおいすたーに",
     "url": "https://delishkitchen.tv/recipes/130919672525619585",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -260,6 +302,7 @@
     "kana": "あさりときのこのばたーしょうゆいため",
     "url": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://delishkitchen.tv/recipes/244900963507242090&ved=2ahUKEwjD8qDipKmVAxUBsFYBHWJNAd4QrbMEegQIEBAF&usg=AOvVaw0Vks26edW_3JACTVHvvny5",
     "addedDate": "2026-06-28",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -267,6 +310,7 @@
     "kana": "れんこんのおおばはさみやき",
     "url": "https://delishkitchen.tv/recipes/135329024195952907",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -274,6 +318,7 @@
     "kana": "とりにくとぶろっこりーのゆずこしょうぱすた",
     "url": "https://www.kurashiru.com/recipes/8a794600-cb20-4f42-a197-0e6a6c9c4bc6",
     "addedDate": "2026-06-28",
+    "genre": "主食",
     "memo": ""
   },
   {
@@ -281,6 +326,7 @@
     "kana": "あさりととうふのたまごとじ",
     "url": "https://delishkitchen.tv/recipes/178028002817344544",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -288,6 +334,7 @@
     "kana": "かきたまみそしる",
     "url": "https://delishkitchen.tv/recipes/239673477022351698",
     "addedDate": "2026-06-28",
+    "genre": "汁物",
     "memo": ""
   },
   {
@@ -295,6 +342,7 @@
     "kana": "ふわふわちきんぴかた",
     "url": "https://oyster.youki.co.jp/recipe/743/",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -302,6 +350,7 @@
     "kana": "ふらいぱんちきんなんばん",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00051990/",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -309,6 +358,7 @@
     "kana": "なめこととうふのみそしる",
     "url": "https://park.ajinomoto.co.jp/recipe/card/702395/",
     "addedDate": "2026-06-28",
+    "genre": "汁物",
     "memo": ""
   },
   {
@@ -316,6 +366,7 @@
     "kana": "あげないゆうりんちー",
     "url": "https://delishkitchen.tv/recipes/118963778220982694",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -323,6 +374,7 @@
     "kana": "うまからもやしなむる",
     "url": "https://park.ajinomoto.co.jp/recipe/card/801525/",
     "addedDate": "2026-06-28",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -330,6 +382,7 @@
     "kana": "とりにくとなすのあまずがらめ",
     "url": "https://delishkitchen.tv/recipes/386931011264446966",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -337,6 +390,7 @@
     "kana": "えりんぎとえびのちゅうかいため",
     "url": "https://delishkitchen.tv/recipes/188168696504516966",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -344,6 +398,7 @@
     "kana": "ちんげんさいともやしのなむる",
     "url": "https://delishkitchen.tv/recipes/178774160355361873",
     "addedDate": "2026-06-28",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -351,6 +406,7 @@
     "kana": "きほんのぶたのしょうがやき",
     "url": "https://delishkitchen.tv/recipes/197328869693326368",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -358,6 +414,7 @@
     "kana": "きゃべつとべーこんのにんにくいため",
     "url": "https://delishkitchen.tv/recipes/227311083776377920",
     "addedDate": "2026-06-28",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -365,6 +422,7 @@
     "kana": "たっぷりはくさいのやきぎょうざ",
     "url": "https://delishkitchen.tv/recipes/356615510806233529",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -372,6 +430,7 @@
     "kana": "しんたまとしらすのわかめちゅうかすーぷ",
     "url": "https://www.orangepage.net/news-daily/241247",
     "addedDate": "2026-06-28",
+    "genre": "汁物",
     "memo": ""
   },
   {
@@ -379,6 +438,7 @@
     "kana": "あまからだれがしょくよくをそそるぎゅうじゃがぴーまんのちんじゃおろーす",
     "url": "https://delishkitchen.tv/recipes/132174030575763723",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -386,6 +446,7 @@
     "kana": "ぱりぱりひやしぴーまん",
     "url": "https://delishkitchen.tv/recipes/471843763048678529",
     "addedDate": "2026-06-28",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -393,6 +454,7 @@
     "kana": "とまととぶたにくのふんわりたまごいため",
     "url": "https://delishkitchen.tv/recipes/248664146642469994",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -400,6 +462,7 @@
     "kana": "しめじととうみょうのなむる",
     "url": "https://delishkitchen.tv/recipes/230255142610403807",
     "addedDate": "2026-06-28",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -407,6 +470,7 @@
     "kana": "ぶたこまとなすのあまずいため",
     "url": "https://oceans-nadia.com/user/13780/recipe/406156",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -414,6 +478,7 @@
     "kana": "ぶたにくとなつやさいのかれー",
     "url": "https://www.sbfoods.co.jp/recipe/detail/08020.html",
     "addedDate": "2026-06-28",
+    "genre": "主食",
     "memo": ""
   },
   {
@@ -421,6 +486,7 @@
     "kana": "かんたんえびまよれんにゅうなし",
     "url": "https://delishkitchen.tv/recipes/546235727881437607",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -428,6 +494,7 @@
     "kana": "とりむねにくときのこのがーりっくしょうゆいため",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00051375/",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -435,6 +502,7 @@
     "kana": "まーぼーはるさめ",
     "url": "https://www.sbfoods.co.jp/recipe/detail/09050.html",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -442,6 +510,7 @@
     "kana": "ぱえりあふうのたきこみごはん",
     "url": "https://www.orangepage.net/food/series-food/akari-dinnerroadmap/256756",
     "addedDate": "2026-06-28",
+    "genre": "主食",
     "memo": ""
   },
   {
@@ -449,6 +518,7 @@
     "kana": "あげやきでつくるとりのからあげ",
     "url": "https://daidokolog.pal-system.co.jp/recipe/12764",
     "addedDate": "2026-06-28",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -456,6 +526,7 @@
     "kana": "ほたてのつけどんぶり",
     "url": "https://oceans-nadia.com/user/678494/recipe/443640",
     "addedDate": "2026-08-11",
+    "genre": "主食",
     "memo": ""
   },
   {
@@ -463,6 +534,7 @@
     "kana": "ちーずいんまんまるおむれつのおむらいす",
     "url": "https://www.kurashiru.com/recipes/a4170b0f-07d0-4803-9c75-c25dbab8123f",
     "addedDate": "2026-08-11",
+    "genre": "主食",
     "memo": ""
   },
   {
@@ -470,6 +542,7 @@
     "kana": "ながねぎなむる",
     "url": "https://delishkitchen.tv/recipes/142963623558382057",
     "addedDate": "2026-08-11",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -477,6 +550,7 @@
     "kana": "べーじゃが",
     "url": "https://www.kyounoryouri.jp/recipe/15571_%E3%83%99%E3%83%BC%E3%81%98%E3%82%83%E3%81%8C.html",
     "addedDate": "2026-08-11",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -484,6 +558,7 @@
     "kana": "ぶたしゃぶのだしひたし",
     "url": "https://x.com/akari_hasegawa/status/1546782449820389379",
     "addedDate": "2026-08-11",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -491,6 +566,7 @@
     "kana": "ぶたばらときゃべつのしおだれいため",
     "url": "https://delishkitchen.tv/recipes/269248333506150782",
     "addedDate": "2026-08-11",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -498,6 +574,7 @@
     "kana": "ぶたにくとなすのこくうまいため",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00004210/",
     "addedDate": "2026-08-11",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -505,6 +582,7 @@
     "kana": "さばみそにうめかれー",
     "url": "https://esse-online.jp/articles/-/24373",
     "addedDate": "2026-08-11",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -512,6 +590,7 @@
     "kana": "ほたてとれたすのおいすたーそーすいため",
     "url": "https://park.ajinomoto.co.jp/recipe/card/700186/",
     "addedDate": "2026-08-11",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -519,6 +598,7 @@
     "kana": "まるどりふわたまきゃべつすーぷ",
     "url": "https://park.ajinomoto.co.jp/recipe/card/800909/",
     "addedDate": "2026-08-11",
+    "genre": "汁物",
     "memo": ""
   },
   {
@@ -526,6 +606,7 @@
     "kana": "はなびらたけとたまごのいためもの",
     "url": "https://www.sirogohan.com/sp/recipe/hanabiratake/amp/",
     "addedDate": "2026-09-27",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -533,6 +614,7 @@
     "kana": "きんちゃくたまご",
     "url": "https://park.ajinomoto.co.jp/recipe/card/708342/",
     "addedDate": "2026-09-27",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -540,6 +622,7 @@
     "kana": "さといものにっころがし",
     "url": "https://www.kyounoryouri.jp/recipe/20953_%E9%87%8C%E8%8A%8B%E3%81%AE%E7%85%AE%E3%81%A3%E3%81%8D%E3%82%8D%E3%81%8C%E3%81%97.html",
     "addedDate": "2026-09-27",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -547,6 +630,7 @@
     "kana": "えのきのかりかりやき",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00052848/",
     "addedDate": "2026-09-27",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -554,6 +638,7 @@
     "kana": "きゅうりとちくわのあえもの",
     "url": "https://oceans-nadia.com/user/100063/recipe/375168",
     "addedDate": "2026-09-27",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -561,6 +646,7 @@
     "kana": "しいたけのにくづめ",
     "url": "https://delishkitchen.tv/recipes/134377338832945419",
     "addedDate": "2026-09-27",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -568,6 +654,7 @@
     "kana": "さけときのこのくりーむすーぷ",
     "url": "https://oceans-nadia.com/user/10254/recipe/338931",
     "addedDate": "2026-09-29",
+    "genre": "汁物",
     "memo": ""
   },
   {
@@ -575,6 +662,7 @@
     "kana": "とまとにょっき",
     "url": "https://delishkitchen.tv/recipes/118022719982797124",
     "addedDate": "2026-09-29",
+    "genre": "主食",
     "memo": "トマトソースに水200ml、コンソメ固形1個、塩少々を追加すること"
   },
   {
@@ -582,6 +670,7 @@
     "kana": "はくさいとしおこんぶのおひたし",
     "url": "https://www.kurashiru.com/recipes/7e561ceb-0c3c-4be2-bb65-11668430b586",
     "addedDate": "2026-10-12",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -589,6 +678,7 @@
     "kana": "いかとだいこんのにもの",
     "url": "https://kitajima-suisan.co.jp/productrecipe/simmered-squid-and-radish/",
     "addedDate": "2026-10-12",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -596,6 +686,7 @@
     "kana": "ぴーまんとちくわのきんぴら",
     "url": "https://cookien.com/recipe/840/",
     "addedDate": "2026-10-12",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -603,6 +694,7 @@
     "kana": "れんこんのはさみやき",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00001815/",
     "addedDate": "2026-10-12",
+    "genre": "主菜",
     "memo": "醤油をかけるやつ"
   },
   {
@@ -610,6 +702,7 @@
     "kana": "ちくわとぴーまんのおかかいため",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00054380/",
     "addedDate": "2026-10-12",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -617,6 +710,7 @@
     "kana": "こまつなとながねぎぶたにくのいためもの",
     "url": "https://oceans-nadia.com/user/45109/recipe/371399",
     "addedDate": "2026-11-16",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -624,6 +718,7 @@
     "kana": "おやこどんげきうま",
     "url": "https://www.kyounoryouri.jp/recipe/19609_%E8%80%81%E8%88%97%E3%81%AE%E8%A6%AA%E5%AD%90%E4%B8%BC.html",
     "addedDate": "2026-11-16",
+    "genre": "主食",
     "memo": ""
   },
   {
@@ -631,6 +726,7 @@
     "kana": "かみなりこんにゃく",
     "url": "https://www.sbfoods.co.jp/recipe/detail/06654.html",
     "addedDate": "2026-11-16",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -638,6 +734,7 @@
     "kana": "とうふととうみょうのしょうがおかかいため",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00056441/",
     "addedDate": "2026-11-16",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -645,6 +742,7 @@
     "kana": "とりにくとぷちとまとのさけむし",
     "url": "https://x.com/tabe_shabe/status/2102276713317351919",
     "addedDate": "2026-11-16",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -652,6 +750,7 @@
     "kana": "ぱぷりかのおかかいため",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00055916/",
     "addedDate": "2026-11-16",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -659,6 +758,7 @@
     "kana": "ぎゅうどん",
     "url": "https://www.sirogohan.com/sp/recipe/gyuudon/amp/",
     "addedDate": "2026-11-16",
+    "genre": "主食",
     "memo": ""
   },
   {
@@ -666,6 +766,7 @@
     "kana": "かれーこてりやきちきん",
     "url": "https://www.sbfoods.co.jp/recipe/detail/03333.html",
     "addedDate": "2026-11-16",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -673,6 +774,7 @@
     "kana": "とりだいこん",
     "url": "https://delishkitchen.tv/recipes/322871456251773341",
     "addedDate": "2026-12-06",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -680,6 +782,7 @@
     "kana": "きのこのあんかけやきそば",
     "url": "https://www.kyounoryouri.jp/recipe/605842_%E3%81%8D%E3%81%AE%E3%81%93%E3%81%AE%E3%81%82%E3%82%93%E3%81%8B%E3%81%91%E7%84%BC%E3%81%8D%E3%81%9D%E3%81%B0.html",
     "addedDate": "2026-12-06",
+    "genre": "主食",
     "memo": "きのこの醤油漬けで作るときは、醤油を控えて！"
   },
   {
@@ -687,6 +790,7 @@
     "kana": "とまとじゅーすとかれーこのぱえりあふうふらいぱんたきこみごはん",
     "url": "https://www.orangepage.net/news-daily/326295",
     "addedDate": "2026-12-06",
+    "genre": "主食",
     "memo": ""
   },
   {
@@ -694,6 +798,7 @@
     "kana": "ほあじゃおかおるしせんふうまーぼーどうふ",
     "url": "https://delishkitchen.tv/recipes/154838050772353427",
     "addedDate": "2026-12-06",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -701,6 +806,7 @@
     "kana": "たまごとえのきのちゅうかふうすーぷ",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00052752/",
     "addedDate": "2026-12-06",
+    "genre": "汁物",
     "memo": ""
   },
   {
@@ -708,6 +814,7 @@
     "kana": "わふうどれっしんぐ",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00006221/",
     "addedDate": "2026-12-06",
+    "genre": "ドレッシング",
     "memo": ""
   },
   {
@@ -715,6 +822,7 @@
     "kana": "ばんのうちゅうかどれっしんぐ",
     "url": "https://oishi-kenko.com/recipes/1673",
     "addedDate": "2026-12-06",
+    "genre": "ドレッシング",
     "memo": ""
   },
   {
@@ -722,6 +830,7 @@
     "kana": "だしまきたまご",
     "url": "https://www.sirogohan.com/sp/recipe/dasimaki/amp/",
     "addedDate": "2026-12-06",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -729,6 +838,7 @@
     "kana": "いわしかんのしそぽんずあえ",
     "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00055947/",
     "addedDate": "2026-12-06",
+    "genre": "副菜",
     "memo": "味ぽんでも⭕️"
   },
   {
@@ -736,6 +846,7 @@
     "kana": "からあげりゅうじ",
     "url": "https://www.youtube.com/watch?v=WZXkc1YirIQ",
     "addedDate": "2026-12-29",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -743,6 +854,7 @@
     "kana": "ひらたけとぶたにくのおいすたーそーすいため",
     "url": "https://delishkitchen.tv/recipes/149631644926476557",
     "addedDate": "2026-12-29",
+    "genre": "主菜",
     "memo": "ピーマンは小松菜に変更、豚バラは豚こまへ。\n油はごま油が⭕️"
   },
   {
@@ -750,6 +862,7 @@
     "kana": "よだれどり",
     "url": "https://www.kurashiru.com/recipe_cards/e17d804e-2573-4d5b-9a39-468809741100",
     "addedDate": "2026-12-29",
+    "genre": "主菜",
     "memo": ""
   },
   {
@@ -757,6 +870,7 @@
     "kana": "えのきときゅうりのばいにくあえ",
     "url": "https://delishkitchen.tv/recipes/161789072602300819",
     "addedDate": "2026-12-29",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -764,6 +878,7 @@
     "kana": "じゃがいものきむちまよさらだ",
     "url": "https://delishkitchen.tv/recipes/145693322151723277",
     "addedDate": "2026-12-29",
+    "genre": "副菜",
     "memo": ""
   },
   {
@@ -771,6 +886,7 @@
     "kana": "とりのてりやき",
     "url": "https://www.sirogohan.com/sp/recipe/teriyaki/amp/",
     "addedDate": "2026-12-29",
+    "genre": "主菜",
     "memo": ""
   }
 ]

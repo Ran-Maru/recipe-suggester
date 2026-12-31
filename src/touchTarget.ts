@@ -23,3 +23,9 @@ export const TOUCH_INPUT_ACTION_ICON_SIZE = "input-lg";
 
 /** Mantine Button size whose height is 50px. */
 export const TOUCH_BUTTON_SIZE = "lg";
+
+/**
+ * Mantine Chip size for filter chips. The label box is 36px at `xl`;
+ * `recipes.module.css` raises it to the 44px minimum.
+ */
+export const TOUCH_CHIP_SIZE = "xl";

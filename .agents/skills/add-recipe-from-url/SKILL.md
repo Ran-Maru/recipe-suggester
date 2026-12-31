@@ -9,7 +9,7 @@ description: >-
 
 # URL からレシピを足す
 
-URLを渡すとその画面にアクセスし、レシピ名を取得したうえでmapping.jsonに記載する。対象は `src/mapping.json`。項目の形は `recipe-mapping` と同じで、新しい行には `addedDate` も入れる。
+URLを渡すとその画面にアクセスし、レシピ名を取得したうえでmapping.jsonに記載する。対象は `src/mapping.json`。項目の形は `recipe-mapping` と同じで、新しい行には `addedDate` と `genre` も入れる。
 
 アプリ内のオリジナルレシピ（本文を `src/original-recipes.json` に書くもの）は対象外。`/family-recipe/` は `recipe-mapping` に従う。
 
@@ -75,6 +75,7 @@ vp node .agents/skills/add-recipe-from-url/scripts/extract-recipe-title.mjs 'htt
   "kana": "ぶたのしょうがやき",
   "url": "https://example.com/recipe/1",
   "addedDate": "YYYY-MM-DD",
+  "genre": "主菜",
   "memo": ""
 }
 ```
@@ -84,6 +85,8 @@ vp node .agents/skills/add-recipe-from-url/scripts/extract-recipe-title.mjs 'htt
 ```bash
 TZ=Asia/Tokyo date +%F
 ```
+
+`genre` は、料理名から `recipe-mapping` のジャンル表に沿って決める（`主菜` / `副菜` / `汁物` / `主食` / `デザート` / `ドレッシング`）。スクリプトの出力には含まれない。主菜か副菜か決めにくいときは、ファイルを変える前にユーザーへ確認する。ユーザーがジャンルを書いているときはそれを使う。
 
 `memo` は、ユーザーがメモを書いていないときは `""`。
 

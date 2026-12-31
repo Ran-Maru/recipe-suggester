@@ -30,8 +30,45 @@
   font-size: var(--mantine-font-size-sm);
 }
 
+.genreChips {
+  margin-bottom: var(--mantine-spacing-md);
+  padding-block: rem(2);
+  overflow-x: auto;
+}
+
+.chip {
+  flex-shrink: 0;
+}
+
+.chipLabel {
+  min-height: rem(44);
+}
+
 .colNo {
+  display: none;
   width: rem(44);
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    display: table-cell;
+  }
+}
+
+.colGenre {
+  display: none;
+  width: rem(96);
+  white-space: nowrap;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    display: table-cell;
+  }
+}
+
+.genreBadge {
+  margin-top: rem(4);
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    display: none;
+  }
 }
 
 .colLink,

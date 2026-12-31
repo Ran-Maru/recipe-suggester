@@ -15,6 +15,7 @@ describe("loadRecipes", () => {
         title: "うちの餃子",
         kana: "うちのぎょうざ",
         url: "./family-recipe/gyoza",
+        genre: "主菜",
         memo: "",
       },
     ]);
@@ -29,6 +30,7 @@ describe("loadRecipes", () => {
             id: "nikujaga",
             title: "うちの肉じゃが",
             kana: "うちのにくじゃが",
+            genre: "副菜",
             memo: "翌日の方がおいしい",
             paragraphs: ["じゃがいも", "玉ねぎ"],
           },
@@ -39,8 +41,26 @@ describe("loadRecipes", () => {
         title: "うちの肉じゃが",
         kana: "うちのにくじゃが",
         url: "./family-recipe/nikujaga",
+        genre: "副菜",
         memo: "翌日の方がおいしい",
       },
     ]);
+  });
+
+  it("rejects an unknown genre", () => {
+    expect(() =>
+      loadRecipes(
+        [
+          {
+            title: "謎の料理",
+            kana: "なぞのりょうり",
+            url: "https://example.com/",
+            genre: "おやつ",
+            memo: "",
+          },
+        ],
+        [],
+      ),
+    ).toThrow("genre が不正です");
   });
 });
