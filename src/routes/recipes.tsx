@@ -2,6 +2,9 @@ import { useRef, useState, type PointerEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ActionIcon,
+  Badge,
+  Chip,
+  Group,
   Table,
   Text,
   TextInput,
@@ -11,10 +14,12 @@ import {
 import { useDebouncedValue, useWindowEvent } from "@mantine/hooks";
 import { ArrowSquareOut, Copy, Note, X } from "@phosphor-icons/react";
 import { copyUrl } from "../copyUrl.ts";
+import { GENRES, isGenre, type GenreFilter } from "../genres.ts";
 import { recipes } from "../loadRecipes.ts";
-import { searchRecipes } from "../searchRecipes.ts";
+import { filterByGenre, searchRecipes } from "../searchRecipes.ts";
 import {
   TOUCH_ACTION_ICON_SIZE,
+  TOUCH_CHIP_SIZE,
   TOUCH_ICON_PX,
   TOUCH_INPUT_ACTION_ICON_SIZE,
   TOUCH_INPUT_SIZE,
@@ -108,7 +113,12 @@ function Recipes() {
   const [debouncedQuery] = useDebouncedValue(query, 150);
   const effectiveQuery = query.trim() === "" ? "" : debouncedQuery;
 
-  const filteredRecipes = searchRecipes(recipes, effectiveQuery);
+  const [genre, setGenre] = useState<GenreFilter>("all");
+
+  const filteredRecipes = filterByGenre(
+    searchRecipes(recipes, effectiveQuery),
+    genre,
+  );
 
   const showClearButton = query.length > 0;
 
@@ -146,6 +156,32 @@ function Recipes() {
           ) : undefined
         }
       />
+      <Chip.Group
+        multiple={false}
+        value={genre}
+        onChange={(value) => {
+          setGenre(isGenre(value) ? value : "all");
+        }}
+      >
+        <Group
+          className={styles.genreChips}
+          role="radiogroup"
+          aria-label="ジャンルで絞り込む"
+          wrap="nowrap"
+          gap="xs"
+        >
+          {(["all", ...GENRES] as const).map((value) => (
+            <Chip
+              key={value}
+              value={value}
+              size={TOUCH_CHIP_SIZE}
+              classNames={{ root: styles.chip, label: styles.chipLabel }}
+            >
+              {value === "all" ? "すべて" : value}
+            </Chip>
+          ))}
+        </Group>
+      </Chip.Group>
       {filteredRecipes.length === 0 ? (
         <Text className={styles.emptyMessage}>該当するレシピがありません</Text>
       ) : (
@@ -161,6 +197,7 @@ function Recipes() {
             <Table.Tr>
               <Table.Th className={styles.colNo}>No</Table.Th>
               <Table.Th>メニュー名</Table.Th>
+              <Table.Th className={styles.colGenre}>ジャンル</Table.Th>
               <Table.Th className={styles.colLink}>リンク</Table.Th>
               <Table.Th className={styles.colCopy}>コピー</Table.Th>
               <Table.Th className={styles.colMemo}>メモ</Table.Th>
@@ -169,8 +206,16 @@ function Recipes() {
           <Table.Tbody>
             {filteredRecipes.map((recipe, index) => (
               <Table.Tr key={`${recipe.title}-${recipe.url}-${String(index)}`}>
-                <Table.Td>{index + 1}</Table.Td>
-                <Table.Td className={styles.titleCell}>{recipe.title}</Table.Td>
+                <Table.Td className={styles.colNo}>{index + 1}</Table.Td>
+                <Table.Td className={styles.titleCell}>
+                  {recipe.title}
+                  <div className={styles.genreBadge}>
+                    <Badge variant="light" size="md">
+                      {recipe.genre}
+                    </Badge>
+                  </div>
+                </Table.Td>
+                <Table.Td className={styles.colGenre}>{recipe.genre}</Table.Td>
                 <Table.Td>
                   <ActionIcon
                     component="a"

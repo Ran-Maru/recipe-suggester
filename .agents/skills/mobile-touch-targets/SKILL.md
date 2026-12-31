@@ -32,7 +32,10 @@ Mantine の `ActionIcon` / `Button` / `Input` の既定サイズはデスクト�
 | 一覧の開く / コピー | `TOUCH_ACTION_ICON_SIZE`（`xl`）             | 44px      | `TOUCH_ICON_PX`（24） |
 | 検索欄              | `TOUCH_INPUT_SIZE`（`lg`）                   | 高さ 50px | —                     |
 | 検索のクリア        | `TOUCH_INPUT_ACTION_ICON_SIZE`（`input-lg`） | 50px      | `TOUCH_ICON_PX`（24） |
+| ジャンルのチップ    | `TOUCH_CHIP_SIZE`（`xl`）＋ `min-height: rem(44)` | 高さ 44px | —                     |
 | ホームのボタン      | `TOUCH_BUTTON_SIZE`（`lg`）                  | 高さ 50px | —                     |
+
+ジャンルのチップは `Chip.Group` を横1行（`wrap="nowrap"`、`overflow-x: auto`）に並べる。Mantine の `xl` でも 36px なので、CSS Modules でラベルに `min-height: rem(44)` を足す。
 
 ## やってはいけないこと
 

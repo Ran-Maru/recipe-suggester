@@ -9,7 +9,7 @@ description: >-
 
 # Playwright E2E
 
-E2E テストは `tests/` にあり、`@playwright/test` を使う。カバーするのはクリップボードへのコピーと、レシピを新しいタブで開く動作だけだ。検索ロジックとその他の UI は Vitest（`vp test`）側にある。
+E2E テストは `tests/` にあり、`@playwright/test` を使う。カバーするのはクリップボードへのコピー、レシピを新しいタブで開く動作、一覧のジャンル絞り込みだけだ。検索ロジックとその他の UI は Vitest（`vp test`）側にある。
 
 ## テストの実行
 
@@ -86,7 +86,7 @@ test.skip(browserName === "webkit", "WebKit lacks clipboard API support");
 `tests/recipe-get.spec.ts` と `tests/recipe-list.spec.ts` がカバーするもの:
 
 - **レシピGET ページ**: 「開く」が新しいタブを開く、「コピーする」がレシピ URL をコピーする
-- **一覧（`/recipes`）**: コピーボタンが URL をクリップボードへ書く。スマホ幅（Mobile Chrome / Mobile Safari）ではコピー列を出さないので、このテストは `isMobile` のとき skip する
+- **一覧（`/recipes`）**: ジャンルのチップで絞り込める（検索語との併用、「すべて」で戻る）。コピーボタンが URL をクリップボードへ書く。スマホ幅（Mobile Chrome / Mobile Safari）ではコピー列を出さないので、このテストは `isMobile` のとき skip する
 
 画面のロケータと操作は Page Object に置く。spec は `tests/fixtures.ts` の `test` からページオブジェクトを受け取る。
 
