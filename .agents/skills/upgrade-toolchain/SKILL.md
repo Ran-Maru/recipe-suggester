@@ -66,7 +66,7 @@ vp toolchain --global
 vp migrate --no-interactive
 ```
 
-`--full` は付けない。既存の Vite+ プロジェクトでは git hooks、`AGENTS.md`、エディタ設定の再セットアップが走る。`--agent` や `--editor` も付けない。
+`--full` は付けない。既存の Vite+ プロジェクトでは git hooks、`AGENTS.md`、エディタ設定の再セットアップと、`renovate.json5` の確認が走る。`--agent` や `--editor` も付けない。
 
 差分を確認する。残す変更は catalog、`vite` の core エイリアス、`vitest@*` のピン、lockfile、Vitest に追随する直接依存だけにする。`AGENTS.md`、hooks、エディタ設定、無関係な依存の差分は戻す。
 
@@ -84,11 +84,22 @@ vp migrate --no-interactive
 
 `@vitest/browser-playwright` は `vitest@*` と同じバージョンに揃える。`playwright` と `@playwright/test` は互いのバージョンを揃える。`vitest-browser-react` は Vitest 本体とは別パッケージなので、互換を確認してから上げる。
 
-Renovate は `vite-plus`、`vite`、`@voidzero-dev/vite-plus-core` をブランチ `renovate/vite-plus` にまとめ、`hold` を付ける。`rebaseWhen` は `never` なので、main が進んでも migrate のコミットは残る。ブランチを追随させるときは Renovate の `rebase` ラベルを付ける。Vitest と `@vitest/*` は Renovate が上げない。ピンは、その Vite+ がバンドルする版に合わせる。`vitest-browser-react` はグループの外で `hold` だけ付く。
-
-その PR では `.github/workflows/vite-plus-migrate.yml` が、catalog の版のグローバル CLI を入れてから `node --experimental-strip-types scripts/vp-migrate-renovate.ts apply` を実行する。中身は `vp migrate --no-interactive` と、catalog、`vite@*` / `vitest@*` の戻しである。差分があれば `chore: vp migrate <版>` を同じブランチへ push する。push はリポジトリシークレット `VP_MIGRATE_PUSH_TOKEN`（contents の読み書きができる fine-grained PAT）を使う。HEAD がすでにその題名なら何もしない。差分が無いときは Tests を手動起動する。Renovate の最初のコミットでは `test` がスキップされる。`hold` は残る。マージは人が行う。
-
 `vp update` は依存全体を上げる。Vite+ だけの更新では使わない。インストールは `vp install`。
+
+### Renovate による更新
+
+`renovate.json5` の `extends` には、Vite+ と Vitest の関連パッケージを1つのグループにまとめる preset `group:vitePlus` を入れている。`vp migrate --full --no-interactive` が足す preset で、対象は `voidzero-dev/vite-plus` と `vitest-dev/vitest` のリポジトリから公開されたパッケージだ。
+
+この preset だけでは、ブランチ名が `renovate/vite+-packages` になって `hold` も付かず、Vite+ がまだバンドルしていない Vitest も提案される。そのため、同じファイルの `packageRules` で次のように上書きしている。preset より後に適用されるので、`packageRules` の指定が優先される。
+
+- `vite-plus`、`vite`、`@voidzero-dev/vite-plus-core` はブランチ `renovate/vite-plus` にまとめ、`hold` を付ける。`branchName` の固定を外すと、下のワークフローが動かない。
+- `rebaseWhen` は `never` なので、main が進んでも migrate のコミットは残る。ブランチを追随させるときは Renovate の `rebase` ラベルを付ける。
+- Vitest と `@vitest/*` は Renovate が上げない。ピンは、その Vite+ がバンドルする版に合わせる。
+- `vitest-browser-react` は preset の対象外で、グループの外で `hold` だけ付く。
+
+preset の対象になるパッケージを新しく入れるときは、`packageRules` の Vite+ か Vitest のルールにも足す。漏れると `renovate/vite+-packages` に PR ができ、minor と patch には `hold` が付かないので CI が squash マージする。Vite+ のルールに足す場合は、`automerge` を付けるルールの除外にも加える。
+
+`renovate/vite-plus` の PR では `.github/workflows/vite-plus-migrate.yml` が、catalog の版のグローバル CLI を入れてから `node --experimental-strip-types scripts/vp-migrate-renovate.ts apply` を実行する。中身は `vp migrate --no-interactive` と、catalog、`vite@*` / `vitest@*` の戻しである。差分があれば `chore: vp migrate <版>` を同じブランチへ push する。push はリポジトリシークレット `VP_MIGRATE_PUSH_TOKEN`（contents の読み書きができる fine-grained PAT）を使う。HEAD がすでにその題名なら何もしない。差分が無いときは Tests を手動起動する。Renovate の最初のコミットでは `test` がスキップされる。`hold` は残る。マージは人が行う。
 
 ## Node.js
 

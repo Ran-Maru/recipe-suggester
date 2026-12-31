@@ -36,7 +36,8 @@ Node.js, pnpm のバージョンは Vite Plus で管理する。（[`.node-versi
 - 手元で上げるときは `vp upgrade` でグローバル CLI を上げ、ワークスペースルートで `vp migrate --no-interactive` を実行する。`--full` は付けない。
 - catalog の `vite`（`@voidzero-dev/vite-plus-core`）が `vp toolchain vite-plus-core --global` の版か、`pnpm-workspace.yaml` の `vitest` が `vp toolchain vitest --global` の版かを確認する。core の版は `vite-plus` の版と別に合わせる。override の値は `catalog:` のまま。
 - 依存の入れ直しは `vp install`。`vp update` は依存全体が上がる。
-- Renovate は `renovate/vite-plus` を開き、`hold` を付ける。ワークフローが対象版のグローバル CLI で同じ migrate を実行し、差分があれば `chore: vp migrate <版>` を同じブランチへ載せる。このコミットが載ってから見る。差分が無いときは Tests を手動起動する。
+- Renovate は `renovate/vite-plus` を開き、`hold` を付ける。`renovate.json5` では Vite+ と Vitest をまとめる preset `group:vitePlus` を読み込み、ブランチ名と `hold` は `packageRules` で指定している。Vitest の版は `vp migrate` が合わせるので、Renovate の更新対象から外している。
+- その PR では、ワークフローが対象版のグローバル CLI で同じ migrate を実行し、差分があれば `chore: vp migrate <版>` を同じブランチへ載せる。このコミットが載ってから見る。差分が無いときは Tests を手動起動する。
 - その push にはリポジトリシークレット `VP_MIGRATE_PUSH_TOKEN` が要る。中身は、このリポジトリの contents を読み書きできる fine-grained PAT にする。
 
 詳細は [`.agents/skills/upgrade-toolchain/SKILL.md`](.agents/skills/upgrade-toolchain/SKILL.md) を参照する。
