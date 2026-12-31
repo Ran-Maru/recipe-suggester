@@ -23,7 +23,16 @@ export default defineConfig({
     "*.css": "stylelint --fix",
   },
   lint: {
-    plugins: ["eslint", "oxc", "typescript", "unicorn", "react", "jsx-a11y"],
+    plugins: [
+      "eslint",
+      "oxc",
+      "typescript",
+      "unicorn",
+      "react",
+      "jsx-a11y",
+      "import",
+      "vitest",
+    ],
     categories: {
       correctness: "error",
       suspicious: "error",
@@ -101,7 +110,6 @@ export default defineConfig({
           "src/test/**",
           "scripts/**/*.test.ts",
         ],
-        plugins: ["vitest"],
         rules: {
           "react/only-export-components": "off",
           // Vitest の expect は第2引数に失敗時のメッセージを取れる
@@ -142,6 +150,10 @@ export default defineConfig({
       "unicorn/prefer-node-protocol": "error",
       "react/jsx-no-useless-fragment": "error",
       "react/button-has-type": "error",
+      // restriction。プラグインを足しただけでは入らない
+      "import/no-cycle": "error",
+      // CSS の副作用 import は許可する
+      "import/no-unassigned-import": ["error", { allow: ["**/*.css"] }],
     },
     settings: {
       "jsx-a11y": {
