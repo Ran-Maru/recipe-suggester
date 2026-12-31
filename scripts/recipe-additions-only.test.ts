@@ -224,7 +224,7 @@ describe("parseNameStatus", () => {
   });
 
   it("名前変更は拒否する", () => {
-    expect(() => parseNameStatus("R100\0old\0new\0")).toThrow(/名前変更/);
+    expect(() => parseNameStatus("R100\0old\0new\0")).toThrow(/名前変更/u);
   });
 });
 
@@ -317,7 +317,7 @@ describe("selectFromPayload", () => {
   });
 
   it("配列でなければ失敗する", () => {
-    expect(() => selectFromPayload({}, headSha, repo)).toThrow(/配列/);
+    expect(() => selectFromPayload({}, headSha, repo)).toThrow(/配列/u);
   });
 });
 
@@ -331,7 +331,7 @@ describe("workflow name", () => {
       new URL("../.github/workflows/recipe-auto-merge.yml", import.meta.url),
       "utf8",
     );
-    const matched = /^name: (.+)$/m.exec(ci);
+    const matched = /^name: (.+)$/mu.exec(ci);
     expect(matched?.[1]).toBe("Tests");
     expect(autoMerge).toContain('"Tests"');
     expect(autoMerge).toContain("actions/checkout@v7");
@@ -349,7 +349,7 @@ describe("workflow name", () => {
       new URL("../.github/workflows/recipe-auto-merge.yml", import.meta.url),
       "utf8",
     );
-    expect(ci).toMatch(/^ {2}workflow_dispatch:/m);
+    expect(ci).toMatch(/^ {2}workflow_dispatch:/mu);
     expect(ci).toContain("github.event_name == 'workflow_dispatch'");
     expect(autoMerge).toContain("actions: write");
     expect(autoMerge).toContain("マージ後に ci.yml を手動起動し");

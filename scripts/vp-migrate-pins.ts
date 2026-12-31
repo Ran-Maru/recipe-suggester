@@ -1,7 +1,7 @@
 // vp migrate のあと、catalog と override をこのリポジトリの置き方に戻す。
 // バージョンの正は引数。npm の最新や、migrate が書いた具体バージョンは使わない。
 
-const SEMVER = /^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$/;
+const SEMVER = /^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$/u;
 
 const CATALOG_SPECS = [
   {
@@ -242,7 +242,7 @@ function parseSections(text: string): {
   const sections: Section[] = [];
   let current: Section | null = null;
   for (const line of lines) {
-    const match = /^([A-Za-z_][\w]*):/.exec(line);
+    const match = /^([A-Za-z_][\w]*):/u.exec(line);
     if (match && !line.startsWith(" ") && !line.startsWith("\t")) {
       current = { name: match[1], lines: [line] };
       sections.push(current);
@@ -296,15 +296,14 @@ function upsertKey(
   value: string,
 ): string[] {
   const pattern = keyPattern(key);
-  let found = false;
   const next = lines.map((line, index) => {
     if (index === 0 || !pattern.test(line)) {
       return line;
     }
-    found = true;
-    const indent = /^(\s+)/.exec(line)?.[1] ?? "  ";
+    const indent = /^(\s+)/u.exec(line)?.at(1) ?? "  ";
     return `${indent}${yamlKey}: ${value}`;
   });
+  const found = lines.some((line, index) => index > 0 && pattern.test(line));
   if (found) {
     return next;
   }
@@ -331,8 +330,8 @@ function replaceOverrides(lines: string[]): string[] {
 }
 
 function keyPattern(key: string): RegExp {
-  const escaped = key.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`^\\s+(?:${escaped}|"${escaped}"|'${escaped}')\\s*:`);
+  const escaped = key.replaceAll(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  return new RegExp(`^\\s+(?:${escaped}|"${escaped}"|'${escaped}')\\s*:`, "u");
 }
 
 function splitLines(text: string): string[] {

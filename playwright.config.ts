@@ -9,6 +9,8 @@ import {
 const devPort = worktreeDevPort();
 const playwrightHtmlPort = worktreePlaywrightHtmlPort();
 const baseURL = `http://localhost:${devPort}`;
+const ci = process.env.CI;
+const isCI = ci !== undefined && ci !== "";
 
 /**
  * Read environment variables from file.
@@ -26,13 +28,13 @@ export default defineConfig({
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
-  forbidOnly: !!process.env.CI,
+  forbidOnly: isCI,
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  retries: isCI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  workers: isCI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: process.env.CI
+  reporter: isCI
     ? [["github"], ["html", { port: playwrightHtmlPort }]]
     : [["html", { port: playwrightHtmlPort }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -76,7 +78,7 @@ export default defineConfig({
   webServer: {
     command: "vp dev",
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !isCI,
     timeout: 20 * 1000,
   },
 });

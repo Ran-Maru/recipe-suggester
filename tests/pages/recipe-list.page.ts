@@ -9,7 +9,7 @@ export class RecipeListPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.copyButtons = page.getByRole("button", { name: /のURLをコピー$/ });
+    this.copyButtons = page.getByRole("button", { name: /のURLをコピー$/u });
     this.genreChips = page.getByRole("radiogroup", {
       name: "ジャンルで絞り込む",
     });

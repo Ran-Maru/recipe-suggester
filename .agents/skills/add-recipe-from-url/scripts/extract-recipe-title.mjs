@@ -46,10 +46,10 @@ function isDirectRun() {
 
 function decodeHtml(value) {
   return value
-    .replaceAll(/&#(\d+);/g, (_, digits) =>
+    .replaceAll(/&#(\d+);/gu, (_, digits) =>
       String.fromCodePoint(Number(digits)),
     )
-    .replaceAll(/&#x([0-9a-f]+);/gi, (_, hex) =>
+    .replaceAll(/&#x([0-9a-f]+);/giu, (_, hex) =>
       String.fromCodePoint(Number.parseInt(hex, 16)),
     )
     .replaceAll("&nbsp;", " ")
@@ -63,7 +63,7 @@ function decodeHtml(value) {
 
 function normalizeSpace(value) {
   return decodeHtml(value)
-    .replaceAll(/[\s\u3000]+/g, " ")
+    .replaceAll(/[\s\u3000]+/gu, " ")
     .trim();
 }
 
@@ -96,6 +96,12 @@ function stripSiteSuffix(text) {
   return (head ?? text).trim();
 }
 
+/**
+ * @param {string} text
+ * @param {readonly string[]} parts
+ * @param {boolean} fromEnd
+ * @returns {string}
+ */
 function stripOnce(text, parts, fromEnd) {
   const ordered = parts.toSorted((left, right) => right.length - left.length);
   const part = ordered.find((item) => {
@@ -170,6 +176,12 @@ function isRecipeType(type) {
   );
 }
 
+/**
+ * @param {unknown} node
+ * @param {string[]} found
+ * @param {WeakSet<object>} seen
+ * @returns {void}
+ */
 function collectRecipeNames(node, found, seen) {
   if (node === null || typeof node !== "object") {
     return;
@@ -186,7 +198,7 @@ function collectRecipeNames(node, found, seen) {
   }
   if (isRecipeType(node["@type"])) {
     const name = readName(node.name);
-    if (name !== null && !found.includes(name)) {
+    if (typeof name === "string" && !found.includes(name)) {
       found.push(name);
     }
   }
@@ -227,7 +239,9 @@ function jsonLdNames(html) {
 function h1Texts(html) {
   const found = [];
   for (const match of html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/giu)) {
-    const text = normalizeSpace((match[1] ?? "").replaceAll(/<[^>]+>/g, " "));
+    const text = normalizeSpace(
+      (match.at(1) ?? "").replaceAll(/<[^>]+>/gu, " "),
+    );
     if (text !== "" && !found.includes(text)) {
       found.push(text);
     }
@@ -257,7 +271,7 @@ function documentTitle(html) {
   if (match === null) {
     return null;
   }
-  const text = normalizeSpace(match[1] ?? "");
+  const text = normalizeSpace(match.at(1) ?? "");
   return text === "" ? null : text;
 }
 
@@ -310,6 +324,10 @@ function pickTitle(candidates) {
   return { title: null, source: null, needsReview: true, titles: [] };
 }
 
+/**
+ * @param {string} key
+ * @returns {boolean}
+ */
 function isTrackingKey(key) {
   const name = key.toLowerCase();
   return name.startsWith("utm_") || TRACKING_KEYS.has(name);
@@ -461,7 +479,13 @@ async function main() {
     Object.assign(result, { mappingRead }),
   );
   process.stdout.write(`${JSON.stringify(results, null, 2)}\n`);
-  if (results.some((result) => !result.ok)) {
+  let failed = false;
+  for (const result of fetched) {
+    if (result.ok === false) {
+      failed = true;
+    }
+  }
+  if (failed) {
     process.exitCode = 1;
   }
 }

@@ -21,7 +21,7 @@ function isIsolatedAgentEnvironment(
 }
 
 function parsePort(raw: string | undefined): number | undefined {
-  if (!raw) {
+  if (raw === undefined || raw === "") {
     return undefined;
   }
   const port = Number(raw);

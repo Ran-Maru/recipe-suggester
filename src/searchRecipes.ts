@@ -27,16 +27,16 @@ const SMALL_TO_LARGE_KANA: Record<string, string> = {
 function normalizeForSearch(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[\u30a1-\u30f6]/g, (char) =>
+    .replace(/[\u30a1-\u30f6]/gu, (char) =>
       String.fromCharCode(char.charCodeAt(0) - 0x60),
     )
     .normalize("NFD")
-    .replace(/[\u3099\u309a]/g, "")
+    .replace(/[\u3099\u309a]/gu, "")
     .replace(
-      /[ぁぃぅぇぉっゃゅょゎ]/g,
+      /[ぁぃぅぇぉっゃゅょゎ]/gu,
       (char) => SMALL_TO_LARGE_KANA[char] ?? char,
     )
-    .replace(/\s+/g, "");
+    .replace(/\s+/gu, "");
 }
 
 export function searchRecipes<T extends Pick<Recipe, "title" | "kana">>(

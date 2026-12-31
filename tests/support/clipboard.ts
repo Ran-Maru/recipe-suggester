@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 function appOrigin(): string {
   const baseURL = test.info().project.use.baseURL;
-  if (!baseURL) {
+  if (baseURL === undefined || baseURL === "") {
     throw new Error("Playwright baseURL is not configured");
   }
   return new URL(baseURL).origin;

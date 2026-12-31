@@ -4,7 +4,7 @@ import { GENRES } from "../src/genres.ts";
 
 const ORIGINAL_FILE = "src/original-recipes.json";
 const MAPPING_FILE = "src/mapping.json";
-const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
 function familyRecipeUrl(id) {
   return `./family-recipe/${id}`;

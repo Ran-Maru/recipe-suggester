@@ -97,12 +97,12 @@ describe("readCatalogVersion", () => {
   it("semver でなければ失敗する", () => {
     expect(() =>
       readCatalogVersion("vite-plus: latest\n", "vite-plus"),
-    ).toThrow(/不正/);
+    ).toThrow(/不正/u);
   });
 
   it("鍵が無ければ失敗する", () => {
     expect(() => readCatalogVersion("catalog:\n", "vite-plus")).toThrow(
-      /見つかりません/,
+      /見つかりません/u,
     );
   });
 });

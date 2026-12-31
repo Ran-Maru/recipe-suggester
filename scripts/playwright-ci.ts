@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const PLAYWRIGHT_VERSION = /^[0-9]+\.[0-9]+\.[0-9]+([-+.][0-9A-Za-z.]+)?$/;
+const PLAYWRIGHT_VERSION = /^[0-9]+\.[0-9]+\.[0-9]+([-+.][0-9A-Za-z.]+)?$/u;
 
 export function parsePlaywrightVersion(output: string): string {
   const text = output.trim();
@@ -36,7 +36,7 @@ export function combineInstallStatus(
 }
 
 function appendGithubOutput(name: string, value: string): void {
-  if (name.length === 0 || /[\r\n]/.test(name) || /[\r\n]/.test(value)) {
+  if (name.length === 0 || /[\r\n]/u.test(name) || /[\r\n]/u.test(value)) {
     throw new Error("GITHUB_OUTPUT に書けない値です");
   }
   const outputPath = process.env.GITHUB_OUTPUT;
@@ -117,7 +117,7 @@ async function main(argv: readonly string[]): Promise<number> {
 }
 
 function isDirectRun(): boolean {
-  const entry = process.argv[1];
+  const entry = process.argv.at(1);
   if (entry === undefined) {
     return false;
   }
