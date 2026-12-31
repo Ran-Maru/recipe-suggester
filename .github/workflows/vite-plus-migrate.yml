@@ -1,5 +1,5 @@
 # Renovate が renovate/vite-plus を開いたあと、対象版のグローバル CLI で vp migrate する。
-# ブランチ名は renovate.json5 の packageRules で固定している。preset group:vitePlus だけでは別の名前になる。
+# ブランチ名は renovate.json5 の packageRules の groupName で renovate/vite-plus になる。preset group:vitePlus だけでは別の名前になる。
 # push は VP_MIGRATE_PUSH_TOKEN（contents の読み書きができる fine-grained PAT）。
 # GITHUB_TOKEN の push では pull_request が再発火せず、Tests が migrate 後のコミットを見ない。
 # 差分が無いときは Tests を手動起動する。Renovate の最初のコミットでは test がスキップされるため。
