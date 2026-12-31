@@ -46,7 +46,6 @@
       description: "vite-plus は PR だけ作り、パッチでも自動マージしない",
       matchPackageNames: ["vite-plus", "vite", "@voidzero-dev/vite-plus-core"],
       groupName: "vite-plus",
-      branchName: "renovate/vite-plus",
       rebaseWhen: "never",
       addLabels: ["hold"],
     },
@@ -54,9 +53,6 @@
       description: "Vitest は vp migrate がピンする。Renovate は PR を出さない",
       matchPackageNames: ["vitest", "@vitest/**"],
       enabled: false,
-      vulnerabilityAlerts: {
-        enabled: false,
-      },
     },
     {
       description: "vitest-browser-react はバンドル対象ではない。互換を見てからマージする",

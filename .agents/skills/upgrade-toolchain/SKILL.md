@@ -92,7 +92,7 @@ vp migrate --no-interactive
 
 この preset だけでは、ブランチ名が `renovate/vite+-packages` になって `hold` も付かず、Vite+ がまだバンドルしていない Vitest も提案される。そのため、同じファイルの `packageRules` で次のように上書きしている。preset より後に適用されるので、`packageRules` の指定が優先される。
 
-- `vite-plus`、`vite`、`@voidzero-dev/vite-plus-core` はブランチ `renovate/vite-plus` にまとめ、`hold` を付ける。`branchName` の固定を外すと、下のワークフローが動かない。
+- `vite-plus`、`vite`、`@voidzero-dev/vite-plus-core` は `groupName` を `vite-plus` にしてブランチ `renovate/vite-plus` にまとめ、`hold` を付ける。`groupName` を外すと preset の `renovate/vite+-packages` になり、下のワークフローが動かない。
 - `rebaseWhen` は `never` なので、main が進んでも migrate のコミットは残る。ブランチを追随させるときは Renovate の `rebase` ラベルを付ける。
 - Vitest と `@vitest/*` は Renovate が上げない。ピンは、その Vite+ がバンドルする版に合わせる。
 - `vitest-browser-react` は preset の対象外で、グループの外で `hold` だけ付く。
