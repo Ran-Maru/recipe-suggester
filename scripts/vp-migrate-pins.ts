@@ -296,17 +296,14 @@ function upsertKey(
   value: string,
 ): string[] {
   const pattern = keyPattern(key);
-  const next: string[] = [];
-  let found = false;
-  for (const [index, line] of lines.entries()) {
+  const next = lines.map((line, index) => {
     if (index === 0 || !pattern.test(line)) {
-      next.push(line);
-      continue;
+      return line;
     }
-    found = true;
     const indent = /^(\s+)/u.exec(line)?.at(1) ?? "  ";
-    next.push(`${indent}${yamlKey}: ${value}`);
-  }
+    return `${indent}${yamlKey}: ${value}`;
+  });
+  const found = lines.some((line, index) => index > 0 && pattern.test(line));
   if (found) {
     return next;
   }

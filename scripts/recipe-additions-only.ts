@@ -392,35 +392,31 @@ function printDecision(decision: PullRequestDecision): void {
 }
 
 function runSelect(args: readonly string[]): void {
-  const filePath = args.at(0);
-  const headSha = args.at(1);
-  const repo = args.at(2);
-  if (filePath === undefined || headSha === undefined || repo === undefined) {
+  if (args.length < 3) {
     throw new Error(
       "使い方: recipe-additions-only.ts select-pr <pulls.json> <head-sha> <owner/repo>",
     );
   }
+  const [filePath, headSha, repo] = args;
   assertSha(headSha, "head");
   const payload: unknown = JSON.parse(readFileSync(filePath, "utf8"));
   printDecision(selectFromPayload(payload, headSha, repo));
 }
 
 function runDiff(args: readonly string[]): void {
-  const baseSha = args.at(0);
-  const headSha = args.at(1);
-  if (baseSha === undefined || headSha === undefined) {
+  if (args.length < 2) {
     throw new Error(
       "使い方: recipe-additions-only.ts diff <base-sha> <head-sha>",
     );
   }
+  const [baseSha, headSha] = args;
   const decision = readGitDiff(baseSha, headSha);
   console.error(decision.reason);
   console.log(`ok=${decision.ok ? "true" : "false"}`);
 }
 
 function main(argv: readonly string[]): void {
-  const command = argv.at(0);
-  const args = argv.slice(1);
+  const [command, ...args] = argv;
   if (command === "select-pr") {
     runSelect(args);
     return;
