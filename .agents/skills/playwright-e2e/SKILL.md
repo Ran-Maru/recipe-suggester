@@ -33,7 +33,7 @@ vp exec playwright test
 
 ## Worktree のポート
 
-複数 worktree を同時に起動してもポートがぶつからないように、`scripts/worktree-ports.ts` が cwd から offset を足す。`CI` または `/run/cursor/api.sock` があるときは offset 0（ベースポートのまま）。
+複数 worktree を同時に起動してもポートがぶつからないように、`scripts/worktree-ports.ts` が cwd から offset を足す。`CI` があるとき、または Cloud Agent のソケット（`CURSOR_AGENT_SOCKET`、無ければ `/run/cursor/api.sock`）があるときは offset 0（ベースポートのまま）。
 
 | 用途                   | ベース | 上書き                    |
 | ---------------------- | ------ | ------------------------- |
@@ -44,7 +44,7 @@ vp exec playwright test
 
 Vite は `strictPort: true`。衝突したら次の空きポートへ逃げず失敗するので、表の環境変数で上書きする。
 
-Playwright UI は config にポートが無い。ベース 8080 に dev と同じ offset を足して `--ui-port` を渡す。
+Playwright UI は config にポートが無い。ベース 8080 に dev と同じ offset を足して `--ui-port` を渡す。`vp run test:e2e:ui` はこのポートを付けない。worktree を並べるときは次の形にする。
 
 ```bash
 vp exec playwright test --ui --ui-port <8080+offset>
@@ -57,7 +57,7 @@ vp exec playwright test --ui --ui-port <8080+offset>
 | `vp test`                | Vitest の unit + browser mode                   |
 | `vp run test:e2e`        | `playwright test` と同じ                        |
 | `vp run test:e2e:trace`  | trace を常時オンで実行                          |
-| `vp run test:e2e:ui`     | trace 付きの対話 UI モード                      |
+| `vp run test:e2e:ui`     | trace 付きの対話 UI。`--ui-port` は付かない     |
 | `vp run test:e2e:debug`  | Playwright inspector                            |
 | `vp run test:e2e:report` | HTML レポートを開く（`playwright show-report`） |
 
