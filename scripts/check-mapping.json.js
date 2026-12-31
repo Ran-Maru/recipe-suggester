@@ -11,6 +11,9 @@ try {
 
   // JSONの構文チェック
   const array = JSON.parse(fileContent);
+  if (!Array.isArray(array)) {
+    throw new Error("ルートが配列ではありません");
+  }
 
   const errors = [];
   array.forEach((item, index) => {

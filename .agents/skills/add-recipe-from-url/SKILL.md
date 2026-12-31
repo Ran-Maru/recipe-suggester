@@ -28,10 +28,12 @@ vp node .agents/skills/add-recipe-from-url/scripts/extract-recipe-title.mjs 'htt
 | 結果 | すること |
 | --- | --- |
 | `ok` が false | 書かない。`error` をユーザーに伝える |
-| `duplicate` がある | 書かない。既存の `title` を伝える |
+| `duplicate` がオブジェクト | 書かない。既存の `title` を伝える |
 | `mappingRead` が false | `src/mapping.json` を自分で検索し、同じ URL があれば書かない |
 | `needsReview` が true、または `title` が null | 書かない。`titles` と `candidates` を見せて料理名を聞く |
 | それ以外 | `title` を料理名にして末尾に足す |
+
+重複が無いとき `duplicate` は `null`。キーがあるだけでは重複ではない。
 
 ユーザーが料理名を書いているときは、ページの名前よりそれを使う。`needsReview` では止まらない。重複の確認はする。
 
