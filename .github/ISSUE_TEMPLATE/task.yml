@@ -1,0 +1,31 @@
+name: 作業
+description: 機能、ドキュメント、ツールチェーン、レシピ追加など、実装の前に残す依頼
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目的
+      description: 終わったときに何が違っているか。手順は書かない。
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      description: 確認できる条件を書く。CI が毎回見ることの繰り返しは書かない。
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: 対象外
+      description: 今回はやらないこと。無ければ空でよい。
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: 手がかり
+      description: 関連する画面、ファイル、Issue、URL。
+    validations:
+      required: false
