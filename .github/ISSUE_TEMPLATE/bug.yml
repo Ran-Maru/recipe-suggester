@@ -1,0 +1,30 @@
+name: 不具合
+description: 今の動きが期待と違う
+body:
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の動き
+      description: 画面に出たこと、または起きなかったこと。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する動き
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 再現手順
+      description: 開いた URL と操作。毎回起きるならその旨。
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 環境
+      description: ブラウザや端末が関係するときだけ書く。
+    validations:
+      required: false
