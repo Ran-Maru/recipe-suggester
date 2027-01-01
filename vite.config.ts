@@ -48,7 +48,7 @@ export default defineConfig({
       {
         files: ["**/*.{ts,tsx}"],
         rules: {
-          // correctness / suspicious / perf は categories で error。ここにはカテゴリ外と、severity やオプションを変える指定だけ残す
+          // correctness / suspicious / perf は categories で error。ここにはカテゴリ外と、オプションを変える指定だけ残す
           "no-case-declarations": "error",
           "no-empty": "error",
           "no-fallthrough": "error",
@@ -64,10 +64,9 @@ export default defineConfig({
           "typescript/no-namespace": "error",
           "typescript/no-require-imports": "error",
           "typescript/no-unsafe-function-type": "error",
-          "typescript/no-misused-promises": "warn",
-          "typescript/switch-exhaustiveness-check": "warn",
+          "typescript/no-misused-promises": "error",
+          "typescript/switch-exhaustiveness-check": "error",
           "react/rules-of-hooks": "error",
-          "react/exhaustive-deps": "warn",
           // tsconfig の jsx は react-jsx。JSX に React の import は不要
           "react/react-in-jsx-scope": "off",
           "react/only-export-components": [
@@ -113,7 +112,7 @@ export default defineConfig({
         rules: {
           "react/only-export-components": "off",
           // Vitest の expect は第2引数に失敗時のメッセージを取れる
-          "vitest/valid-expect": ["warn", { maxArgs: 2 }],
+          "vitest/valid-expect": ["error", { maxArgs: 2 }],
           // 画面操作は前の結果を待ってから次へ進む
           "no-await-in-loop": "off",
         },
@@ -122,6 +121,7 @@ export default defineConfig({
     options: {
       typeAware: true,
       typeCheck: true,
+      denyWarnings: true,
     },
     jsPlugins: [
       {
@@ -131,22 +131,22 @@ export default defineConfig({
     ],
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",
-      complexity: ["warn", { max: 20 }],
+      complexity: ["error", { max: 20 }],
       // TanStack Router の Link は遷移先を to で渡す
-      "jsx-a11y/anchor-is-valid": ["warn", { specialLink: ["to"] }],
+      "jsx-a11y/anchor-is-valid": ["error", { specialLink: ["to"] }],
       eqeqeq: "error",
       "prefer-const": "error",
       "no-var": "error",
       "no-duplicate-imports": "error",
       "default-case": "error",
-      "require-unicode-regexp": "warn",
+      "require-unicode-regexp": "error",
       "typescript/consistent-type-imports": "error",
       "typescript/prefer-optional-chain": "error",
-      "typescript/prefer-nullish-coalescing": "warn",
-      "typescript/no-unnecessary-condition": "warn",
-      "typescript/no-deprecated": "warn",
-      "typescript/strict-boolean-expressions": "warn",
-      "typescript/no-non-null-assertion": "warn",
+      "typescript/prefer-nullish-coalescing": "error",
+      "typescript/no-unnecessary-condition": "error",
+      "typescript/no-deprecated": "error",
+      "typescript/strict-boolean-expressions": "error",
+      "typescript/no-non-null-assertion": "error",
       "unicorn/prefer-node-protocol": "error",
       "react/jsx-no-useless-fragment": "error",
       "react/button-has-type": "error",
