@@ -19,7 +19,7 @@ function viteBase(): string {
 // https://vite.dev/config/
 export default defineConfig({
   staged: {
-    "*": "vp check --fix",
+    "*": ["vp check --fix", "secretlint --no-glob"],
     "*.css": "stylelint --fix",
   },
   lint: {
