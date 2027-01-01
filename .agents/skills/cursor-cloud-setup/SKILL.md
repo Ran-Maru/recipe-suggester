@@ -66,7 +66,7 @@ pnpm を直接呼ばず、`vp install` / `vp add` / `vp remove` を使う。
 
 ## lint / build / CSS
 
-- Lint + 型チェック + レシピ検証: `vp run check`。中身は `cmk -p tsconfig.app.json`、続けて `vp check`、stylelint（`src/**/*.css`）、`scripts/check-mapping.json.js`、`scripts/check-original-recipes.json.js`。
+- Lint + 型チェック + レシピ検証 + 秘密情報: `vp run check`。中身は `cmk -p tsconfig.app.json`、続けて `vp check`、stylelint（`src/**/*.css`）、`scripts/check-mapping.json.js`、`scripts/check-original-recipes.json.js`、secretlint（`vp run lint:secrets`）。
 - Unit + Browser Mode のテスト: `vp test`。E2E は `playwright-e2e` スキル。
 - Build: `vp run build`（`cmk -p tsconfig.app.json && tsc -b && vp build`）。`tsc` は TypeScript 7（`typescript-7`）。CSS Modules Kit 向けに `typescript` は TypeScript 6 へエイリアスされている。
 - CSS: stylelint（`vp run lint:css`）と CSS Modules Kit（`cmk` / `@css-modules-kit/ts-plugin`）。フォーマットは Oxfmt のまま。
@@ -75,7 +75,7 @@ pnpm を直接呼ばず、`vp install` / `vp add` / `vp remove` を使う。
 
 `.agents/**/*.md` 以外の Markdown を直したら、終える前にそのファイルへ `vp fmt` をかける。エージェントの編集は format-on-save を通らない。`.agents/**/*.md` は取り込んだ文書なので、Oxfmt の無視のままにする。
 
-通常の `git commit` では、pre-commit の `vp check --fix` も Markdown を整形する。`vp run check` は未整形の Markdown で失敗する。
+通常の `git commit` では、pre-commit の `vp check --fix` も Markdown を整形する。同じ hook が staged ファイルを secretlint する。`vp run check` は未整形の Markdown と、検出した秘密情報で失敗する。
 
 ## Git hook について
 
